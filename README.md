@@ -46,3 +46,13 @@ Basin, Make/Zapier webhook або власний бекенд). Форма на�
 Сторінки збираються як `/breketi.html` і відкриваються за адресою без розширення (`/breketi`).
 Файл `public/_redirects` (формат Netlify / Cloudflare Pages) перенаправляє старі шаблонні сторінки
 (`/shop`, `/en/about-us` тощо) на актуальні.
+
+## Попередній перегляд на GitHub Pages
+
+Workflow `.github/workflows/pages.yml` збирає сайт і публікує його на
+<https://nevnineug.github.io/prytula/> після кожного пушу в `main` або `claude/awesome-lamport-5s0b49`.
+Один раз у репозиторії потрібно ввімкнути **Settings → Pages → Source: GitHub Actions**.
+
+Оскільки на Pages сайт відкривається з підпапки `/prytula/`, скрипт `scripts/rebase-dist.mjs`
+переписує внутрішні посилання під цей шлях і закриває тестову копію від індексації (`noindex`,
+`robots.txt`). Основна збірка `npm run build` для домену prytula.lviv.ua від цього не змінюється.
