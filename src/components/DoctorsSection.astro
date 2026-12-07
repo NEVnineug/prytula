@@ -1,0 +1,29 @@
+---
+import DoctorCard from './DoctorCard.astro';
+import type { Member } from '../data/team';
+interface Props { members: Member[]; title?: string; eyebrow?: string; lead?: string }
+const { members, title = 'Лікарі <em>напряму</em>', eyebrow = 'Команда', lead } = Astro.props;
+---
+{members.length > 0 && (
+  <section class="section" aria-labelledby="docs-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>{eyebrow}</p>
+          <h2 class="h2" id="docs-title" data-reveal style="--d:.05s" set:html={title} />
+        </div>
+        {lead && <p class="lead" data-reveal style="--d:.1s">{lead}</p>}
+      </div>
+      <ul role="list" class="dgrid">
+        {members.map((m, i) => <li data-reveal style={`--d:${(i % 4) * 0.05}s`}><DoctorCard member={m} showBio /></li>)}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .dgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+</style>

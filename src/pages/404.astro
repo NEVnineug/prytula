@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { services } from '../data/services';
+import { telHref, site } from '../data/site';
+---
+<Layout title="Сторінку не знайдено — Prytula Dental Studio" description="Такої сторінки немає. Перейдіть на головну або оберіть послугу." noindex>
+  <section class="nf">
+    <Logo variant="mark" class="nf__mark" />
+    <div class="container nf__inner">
+      <p class="eyebrow">Помилка 404</p>
+      <h1 class="h1">Такої сторінки <em>немає</em></h1>
+      <p class="lead">Можливо, посилання застаріло після оновлення сайту. Оберіть потрібний розділ або зателефонуйте — ми допоможемо.</p>
+      <div class="nf__actions">
+        <a class="btn" href="/">На головну<Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} />{site.phoneDisplay}</a>
+      </div>
+      <ul role="list" class="nf__links">
+        {services.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
+        <li><a href="/tsiny">Ціни</a></li>
+        <li><a href="/kontakty">Контакти</a></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+<style>
+  .nf {
+    position: relative;
+    overflow: hidden;
+    background: var(--mist);
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+  }
+  .nf :global(.nf__mark) {
+    position: absolute;
+    right: -10%;
+    top: 10%;
+    width: min(700px, 80vw);
+    height: auto;
+    color: rgba(16, 163, 183, 0.07);
+  }
+  .nf__inner {
+    position: relative;
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    max-width: 900px;
+  }
+  .nf__links a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nf__links a:hover {
+    border-color: var(--teal);
+  }
+</style>

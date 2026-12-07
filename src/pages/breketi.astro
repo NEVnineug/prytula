@@ -1,0 +1,262 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CaseGallery from '../components/CaseGallery.astro';
+import DoctorSpotlight from '../components/DoctorSpotlight.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { team } from '../data/team';
+
+import heroImg from '../assets/services/orthodontics.jpg';
+import alignersImg from '../assets/pages/aligners.jpg';
+import ceramic from '../assets/pages/braces-ceramic.jpg';
+import metalGc from '../assets/pages/braces-metal-gc.jpg';
+import rhodium from '../assets/pages/braces-rhodium-mini.jpg';
+import c1 from '../assets/cases/braces-1.jpg';
+import c2 from '../assets/cases/braces-2.jpg';
+import c3 from '../assets/cases/braces-3.jpg';
+import c4 from '../assets/cases/braces-4.jpg';
+
+const types = [
+  { title: 'Металева брекет-система GC', price: '1 000 €', img: metalGc, kind: 'Металеві', text: 'Класичні, найнадійніші та найефективніші. Виправляють навіть складні порушення прикусу, але є найпомітнішими.' },
+  { title: 'Металева брекет-система Pitts21', price: '1 200 €', img: null, kind: 'Металеві', text: 'Класичні, найнадійніші та найефективніші. Виправляють навіть складні порушення прикусу, але є найпомітнішими.' },
+  { title: 'Родій-міні брекет-система', price: '1 200 €', img: rhodium, kind: 'Родієві', text: 'Виготовлені з металу родію, менш помітні за металеві. Міні-серія ще менш помітна й менша за розміром — для пацієнтів з дрібними зубами.' },
+  { title: 'Керамічна брекет-система', price: '1 500 €', img: ceramic, kind: 'Керамічні', text: 'Непрозорі або під колір зубів, тож майже непомітні на відстані. Делікатніші й потребують більшої уваги до догляду.' },
+];
+
+const faq = [
+  { q: 'Чи обов’язково ставити брекети на дві щелепи?', a: '<p>У більшості випадків брекети встановлюють на обидві щелепи. Верхні та нижні зуби — єдина система, яка повинна правильно змикатися (прикус), тож лікування лише однієї щелепи часто не дає результату або може зашкодити.</p>' },
+  { q: 'Скільки часу триває лікування брекет-системами?', a: '<p>Зазвичай від 1 до 3 років — у середньому <strong>1–1,5 року</strong> нашими брекет-системами. Точний термін залежить від складності ортодонтичної проблеми, віку пацієнта, виду брекетів та чіткого дотримання рекомендацій лікаря.</p>' },
+  { q: 'Як часто потрібно приходити на повторні огляди?', a: '<p>Ми встановлюємо самолігуючі (безлігатурні) брекети, тож огляди проводяться рідше — <strong>кожні 6–8 тижнів</strong>. У таких системах дуга фіксується спеціальними замками, які не слабшають так швидко.</p>' },
+  { q: 'Чи можна лікувати або видаляти зуби з брекетами?', a: '<p>Так, зуби з брекетами можна і лікувати, і видаляти — це стандартна практика в ортодонтії. Бажано вилікувати всі проблемні зуби до встановлення системи, проте карієс або запалення, що виникли під час носіння брекетів, успішно лікуються без їх зняття.</p><p><strong>Видалення зубів (зокрема зубів мудрості)</strong> — часта процедура як перед початком ортодонтичного лікування (щоб створити місце в щелепі), так і під час нього. Видалення відбувається звичайним способом, брекети при цьому не заважають.</p>' },
+  { q: 'Які бувають види брекетів?', a: '<p>Усі брекет-системи, які ми встановлюємо, — самолігуючі.</p><ul><li><strong>Металеві</strong> — класичні, найнадійніші та найефективніші. Виправляють навіть складні порушення прикусу, але найпомітніші.</li><li><strong>Керамічні</strong> — непрозорі або під колір зубів, тому майже непомітні на відстані. Делікатніші та потребують більшої уваги до догляду.</li><li><strong>Родієві та міні-родій</strong> — виготовляються з металу родію й менш помітні за металеві. Міні-серія ще менш помітна та менша за розміром — для пацієнтів з дрібними зубами.</li></ul>' },
+  { q: 'Що встановлюють після лікування брекетами?', a: '<p>Після зняття брекетів для закріплення результату обов’язково встановлюють ретенційні апарати (ретейнери) та капи. Вони не дають зубам повернутися в попереднє положення, адже після вирівнювання кісткова тканина ще має стабілізуватися.</p><p>Ретенційний період лікар-ортодонт визначає індивідуально: він триває під контролем лікаря ще <strong>2 роки</strong> після зняття брекетів з контрольними візитами кожні 6 місяців.</p>' },
+];
+const ortho = team.find((m) => m.id === 'tetyana-fleshar')!;
+---
+<Layout
+  title="Брекети у Львові — самолігуючі брекет-системи | Prytula Dental Studio"
+  description="Самолігуючі брекет-системи у Львові: металеві GC і Pitts21, родій-міні, керамічні — від 1000 €. Огляди раз на 6–8 тижнів, лікування в середньому 1–1,5 року. Prytula Dental Studio."
+  ogImage={heroImg}
+  bookingService="Ортодонтія"
+>
+  <PageHero
+    eyebrow="Ортодонтія"
+    title="Брекет-системи у клініці <em>Prytula Dental Studio</em>"
+    lead="Виправляємо прикус дорослим і наймолодшим пацієнтам самолігуючими брекет-системами — металевими, родієвими та керамічними."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Брекети' }]}
+    image={heroImg}
+    imageAlt="Пацієнтка Prytula Dental Studio з брекет-системою"
+    imageFocus="40% 50%"
+    bookingService="Ортодонтія"
+    secondary={{ label: 'Види та ціни', href: '#types' }}
+    facts={[
+      { value: '1–1,5 року', label: 'середній термін лікування' },
+      { value: '6–8 тижнів', label: 'між контрольними оглядами' },
+      { value: 'від 1 000 €', label: 'вартість брекет-системи' },
+    ]}
+  />
+
+  <section class="section" id="types" aria-labelledby="types-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Види та вартість</p>
+          <h2 class="h2" id="types-title" data-reveal style="--d:.05s">Брекет-системи, <em>які ми встановлюємо</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Усі системи — самолігуючі: дуга фіксується спеціальними замками, тому візити до ортодонта потрібні рідше.</p>
+      </div>
+      <ul role="list" class="types">
+        {types.map((t, i) => (
+          <li class="type" data-reveal style={`--d:${i * 0.06}s`}>
+            <div class="type__img media">
+              {t.img ? (
+                <Image src={t.img} alt={t.title} widths={[320, 480, 720]} sizes="(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw" />
+              ) : (
+                <div class="type__ph on-dark"><Logo variant="mark" /><span>Pitts21</span></div>
+              )}
+            </div>
+            <p class="type__kind">{t.kind}</p>
+            <h3 class="type__title">{t.title}</h3>
+            <p class="type__text">{t.text}</p>
+            <p class="type__price"><span>Вартість</span><strong>{t.price}</strong></p>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted types__note">Точний план і вартість лікування ортодонт визначить на консультації (500 грн).</p>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div class="faq-wrap__head">
+        <p class="eyebrow" data-reveal>Популярні питання</p>
+        <h2 class="h2" id="faq-title" data-reveal style="--d:.05s">Брекети: відповіді на <em>часті запитання</em></h2>
+        <p class="muted" data-reveal style="--d:.1s">Не знайшли потрібного? Надішліть запит — ми зв’яжемося з вами найближчим часом.</p>
+        <div class="faq-wrap__actions" data-reveal style="--d:.15s">
+          <a class="btn" href="/kontakty#booking" data-booking data-booking-service="Ортодонтія">Записатися на візит</a>
+          <a class="btn btn--ghost" href="tel:+380970008015"><Icon name="phone" size={18} />Зателефонувати</a>
+        </div>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="section" id="cases" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Портфоліо</p>
+          <h2 class="h2" id="cases-title" data-reveal style="--d:.05s">Роботи <em>до / після</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Результати ортодонтичного лікування брекет-системами у нашій клініці. Натисніть на фото, щоб збільшити.</p>
+      </div>
+      <CaseGallery
+        items={[
+          { src: c1, alt: 'Кейс 1: ортодонтичне лікування брекетами, до та після', caption: 'Кейс 1' },
+          { src: c2, alt: 'Кейс 2: ортодонтичне лікування брекетами, до та після', caption: 'Кейс 2' },
+          { src: c3, alt: 'Кейс 3: ортодонтичне лікування брекетами, до та після', caption: 'Кейс 3' },
+          { src: c4, alt: 'Кейс 4: ортодонтичне лікування брекетами, до та після', caption: 'Кейс 4' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="container aligner-promo" aria-labelledby="al-title">
+    <a class="aligner-promo__card on-dark" href="/aligners" data-reveal>
+      <span class="aligner-promo__img"><Image src={alignersImg} alt="" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 100vw" /></span>
+      <span class="aligner-promo__copy">
+        <span class="eyebrow">Альтернатива брекетам</span>
+        <span class="h3" id="al-title">Цікавить лікування елайнерами?</span>
+        <span class="aligner-promo__text">Прозорі капи CristaLine (Made in Germany) — ще один крок до ідеальної усмішки.</span>
+        <span class="link-arrow">Дізнатися більше<Icon name="arrow-right" /></span>
+      </span>
+    </a>
+  </section>
+
+  <DoctorSpotlight member={ortho} eyebrow="Ваш ортодонт" bookingService="Ортодонтія" />
+  <CtaBand title="Запишіться на консультацію ортодонта" service="Ортодонтія" />
+  <RelatedServices exclude="/breketi" />
+</Layout>
+
+<style>
+  .types {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .type {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .type__img {
+    aspect-ratio: 4 / 4.6;
+    margin-bottom: 0.75rem;
+  }
+  .type__ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1rem;
+    background: var(--navy);
+    color: #fff;
+  }
+  .type__ph :global(.logo) {
+    width: 42%;
+    height: auto;
+    color: var(--teal);
+  }
+  .type__ph span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .type__kind {
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-ink);
+  }
+  .type__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .type__text {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .type__price {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .type__price span {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .type__price strong {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  .types__note {
+    margin-top: 2rem;
+  }
+  .aligner-promo__card {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--navy);
+    text-decoration: none;
+  }
+  .aligner-promo__img {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .aligner-promo__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+  .aligner-promo__card:hover .aligner-promo__img :global(img) {
+    transform: scale(1.04);
+  }
+  .aligner-promo__copy {
+    display: grid;
+    gap: 0.9rem;
+    align-content: center;
+    justify-items: start;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  }
+  .aligner-promo__copy .h3 {
+    color: #fff;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+  }
+  .aligner-promo__text {
+    color: var(--on-dark-muted);
+  }
+  @media (min-width: 900px) {
+    .aligner-promo__card {
+      grid-template-columns: 1fr 1fr;
+    }
+    .aligner-promo__img {
+      aspect-ratio: auto;
+      min-height: 340px;
+    }
+  }
+</style>

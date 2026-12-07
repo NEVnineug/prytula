@@ -1,0 +1,35 @@
+{
+  "name": "prytula-dental-studio",
+  "version": "1.0.0",
+  "description": "Prytula Dental Studio — сайт стоматологічної клініки у Львові",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NEVnineug/prytula.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NEVnineug/prytula/issues"
+  },
+  "homepage": "https://github.com/NEVnineug/prytula#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "astro": "^5.18.2",
+    "lucide-static": "^1.88.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.40.0"
+  },
+  "devDependencies": {
+    "potrace": "^2.1.8"
+  },
+  "type": "module",
+  "private": true
+}

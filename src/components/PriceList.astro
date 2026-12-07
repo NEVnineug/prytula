@@ -1,0 +1,84 @@
+---
+import type { PriceItem } from '../data/prices';
+interface Props { items: PriceItem[]; currency?: string; class?: string; compact?: boolean }
+const { items, currency = 'грн', class: cls, compact = false } = Astro.props;
+---
+<ul role="list" class:list={['plist', { 'plist--compact': compact }, cls]}>
+  {items.map((i) => (
+    <li class="plist__row" data-price-item>
+      <span class="plist__name">{i.name}{i.note && <sup class="plist__note">{i.note}</sup>}</span>
+      <span class="plist__dots" aria-hidden="true"></span>
+      <span class="plist__price">{i.price.split(' / ')[0]}{currency && <small> {currency}</small>}{i.price.includes(' / ') && <small> / {i.price.split(' / ')[1]}</small>}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .plist {
+    border-top: 1px solid var(--line);
+  }
+  .plist__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.2s;
+  }
+  .plist__name {
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .plist__note {
+    color: var(--teal-ink);
+    font-weight: 700;
+    margin-left: 0.1rem;
+  }
+  .plist__dots {
+    display: none;
+  }
+  .plist__price {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    text-align: right;
+  }
+  .plist__price small {
+    font-size: 0.8em;
+    font-weight: 550;
+    color: var(--muted);
+  }
+  @media (max-width: 520px) {
+    .plist__row {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+    .plist__price {
+      text-align: left;
+      color: var(--teal-ink);
+    }
+  }
+  .plist--compact .plist__row {
+    padding: 0.8rem 0;
+    font-size: var(--fs-sm);
+  }
+  @media (min-width: 720px) {
+    .plist__row {
+      grid-template-columns: auto minmax(2rem, 1fr) auto;
+    }
+    .plist__name {
+      max-width: 62ch;
+    }
+    .plist__dots {
+      display: block;
+      height: 1px;
+      align-self: center;
+      margin-top: 0.4em;
+      background-image: radial-gradient(circle, var(--line-strong) 1px, transparent 1.2px);
+      background-size: 7px 3px;
+      background-repeat: repeat-x;
+      background-position: left center;
+    }
+  }
+</style>

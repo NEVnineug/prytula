@@ -1,0 +1,346 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { services } from '../data/services';
+import { doctors } from '../data/team';
+import { site, telHref } from '../data/site';
+import heroImg from '../assets/team/lyubov-prytula.jpg';
+import entranceImg from '../assets/pages/entrance.jpg';
+
+const fromEn = (s: string) => s.replace('від', 'from').replace(/грн/g, 'UAH').replace('/ зуб', '/ tooth');
+const reasons = [
+  { icon: 'calendar-check', text: 'The clinic has been successfully accepting patients since 2018' },
+  { icon: 'users', text: '5000+ satisfied patients per year' },
+  { icon: 'stethoscope', text: '50 different dental services' },
+  { icon: 'file-text', text: 'Package of documents for reimbursement from the insurance company' },
+  { icon: 'shield-check', text: 'Discounts for the Armed Forces of Ukraine' },
+  { icon: 'award', text: 'Discounts for combat veterans' },
+];
+---
+<Layout
+  title="Dentistry in Lviv — Prytula Dental Studio | Treatment under a microscope"
+  description="Modern dental clinic Prytula Dental Studio in Lviv, 5B Vyhovskoho St.: treatment under a microscope, braces and aligners, implants, Beyond teeth whitening. Call +38 097 000 80 15."
+  lang="en"
+  altHref="/"
+>
+  <a class="standwith" href="https://prytulafoundation.org/en/home/support_page" target="_blank" rel="noopener">
+    <span><strong>#StandWithUkraine</strong> Support the Ukrainian Armed Forces during the Russian invasion</span>
+    <span class="standwith__cta">Donate now<Icon name="arrow-up-right" size={16} /></span>
+  </a>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <Logo variant="mark" class="hero__mark" />
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal>Dentistry in Lviv · since {site.founded}</p>
+        <h1 class="display" id="hero-title" data-reveal style="--d:.06s">Quality dental services from <em>experienced doctors</em></h1>
+        <p class="lead" data-reveal style="--d:.12s">
+          Prytula Dental Studio is a clinic named after our own family. Treatment under a microscope, orthodontics, implantology and aesthetic dentistry —
+          all in one studio.
+        </p>
+        <div class="hero__actions" data-reveal style="--d:.18s">
+          <a class="btn" href="#booking" data-booking>Book a visit<Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} />{site.phoneDisplay}</a>
+        </div>
+        <p class="hero__note small muted" data-reveal style="--d:.22s">We answer in Viber, WhatsApp and Telegram.</p>
+      </div>
+      <div class="hero__visual" data-reveal="fade">
+        <div class="hero__photo media">
+          <Image src={heroImg} alt="Lyubov Prytula, founder and head doctor of Prytula Dental Studio" widths={[480, 720, 960, 1280]} sizes="(min-width: 1000px) 44vw, 100vw" loading="eager" fetchpriority="high" />
+        </div>
+        <a class="hero__place" href={site.directionsUrl} target="_blank" rel="noopener">
+          <OpenStatus lang="en" />
+          <span class="small muted"><Icon name="map-pin" size={15} />{site.address.streetEn}, {site.address.cityEn}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Type of dental treatment / cost</p>
+          <h2 class="h2" id="services-title" data-reveal>Dental services <em>and their cost</em></h2>
+        </div>
+        <p class="lead" data-reveal>Prices are in Ukrainian hryvnias. The doctor will calculate the exact cost at the consultation together with a treatment plan.</p>
+      </div>
+      <ol role="list" class="svc">
+        {services.map((s, i) => (
+          <li class="svc__row" data-reveal>
+            <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="svc__title">{s.titleEn}</span>
+            <span class="svc__price">{fromEn(s.from)}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="svc__foot">
+        <a class="link-arrow" href={site.pricesPdf} download>Price list (PDF, in Ukrainian)<Icon name="download" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="team" aria-labelledby="team-title">
+    <div class="container" data-carousel>
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Our team</p>
+          <h2 class="h2" id="team-title" data-reveal>The team is always ready <em>to improve your smile</em></h2>
+        </div>
+        <div class="carousel-nav">
+          <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous"><Icon name="arrow-right" size={20} /></button>
+          <button class="carousel-btn" type="button" data-carousel-next aria-label="Next"><Icon name="arrow-right" size={20} /></button>
+        </div>
+      </div>
+      <ul role="list" class="team-track" data-carousel-track tabindex="0" aria-label="Doctors">
+        {doctors.map((d) => <li><DoctorCard member={d} lang="en" showBio sizes="(min-width: 1100px) 290px, 72vw" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container about">
+      <div class="about__photo media" data-reveal="fade">
+        <Image src={entranceImg} alt="Entrance to Prytula Dental Studio, 5B Vyhovskoho St., Lviv" widths={[480, 720, 960]} sizes="(min-width: 1000px) 40vw, 100vw" style="object-position:70% 50%" />
+      </div>
+      <div class="about__copy">
+        <p class="eyebrow" data-reveal>About us</p>
+        <h2 class="h2" id="about-title" data-reveal>Why dentistry <em>Prytula Dental Studio?</em></h2>
+        <div class="prose" data-reveal>
+          <p>
+            In the name of the clinic we used our own surname (Prytula Zubna Studiya), so we will make every effort for patients to associate this brand with
+            quality, reliability, openness, help, service, health and safety.
+          </p>
+          <p>
+            We strive to occupy our niche in the dental field of Lviv, where the patient receives quality services for reasonable costs, where people are confident
+            in the quality of the services provided and satisfied with the service as a whole. The clinic was founded in 2018. We provide dental services in
+            accordance with high international protocols and standards.
+          </p>
+        </div>
+        <h3 class="about__sub">Why choose us?</h3>
+        <ul role="list" class="reasons">
+          {reasons.map((r) => <li><span><Icon name={r.icon} size={20} /></span>{r.text}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection lang="en" />
+</Layout>
+
+<style>
+  .standwith {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    padding: 0.6rem var(--gutter);
+    background: #0057b7;
+    color: #fff;
+    font-size: var(--fs-xs);
+    text-decoration: none;
+    text-align: center;
+  }
+  .standwith strong {
+    color: #ffd700;
+    margin-right: 0.35rem;
+  }
+  .standwith__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+    border-bottom: 1px solid currentColor;
+  }
+  .hero {
+    position: relative;
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(3.5rem, 2rem + 5vw, 6.5rem);
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff 0%, var(--mist) 100%);
+  }
+  .hero :global(.hero__mark) {
+    position: absolute;
+    left: -14%;
+    bottom: -32%;
+    width: min(900px, 90vw);
+    height: auto;
+    color: rgba(27, 58, 79, 0.035);
+    transform: rotate(10deg);
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero__copy {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .hero__copy .display {
+    font-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.4rem);
+    max-width: 16ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__visual {
+    position: relative;
+  }
+  .hero__photo {
+    aspect-ratio: 4 / 4.4;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero__photo :global(img) {
+    object-position: 72% 30%;
+  }
+  .hero__place {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+  .hero__place span.small {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+  .svc {
+    border-top: 1px solid var(--line);
+  }
+  .svc__row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc__num {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--teal-ink);
+  }
+  .svc__title {
+    font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .svc__price {
+    color: var(--teal-ink);
+    font-weight: 650;
+    white-space: nowrap;
+    font-size: var(--fs-sm);
+  }
+  .svc__foot {
+    margin-top: 2rem;
+  }
+  .carousel-nav {
+    display: flex;
+    gap: 0.5rem;
+    align-self: end;
+  }
+  .carousel-btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--navy);
+  }
+  .carousel-btn:first-child :global(svg) {
+    transform: rotate(180deg);
+  }
+  .carousel-btn:hover:not(:disabled) {
+    background: var(--navy);
+    color: #fff;
+  }
+  .carousel-btn:disabled {
+    opacity: 0.35;
+  }
+  .team-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 290px);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+  .team-track > li {
+    scroll-snap-align: start;
+  }
+  .about {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about__photo {
+    aspect-ratio: 4 / 4.6;
+    border-radius: var(--r-lg);
+  }
+  .about__copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .about__sub {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .reasons {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .reasons li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    font-weight: 600;
+  }
+  .reasons span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--teal-50);
+    color: var(--teal-ink);
+  }
+  @media (min-width: 1000px) {
+    .about {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .team-track {
+      grid-auto-columns: calc((100% - 3 * 1.25rem - 2 * var(--gutter)) / 4);
+    }
+  }
+</style>

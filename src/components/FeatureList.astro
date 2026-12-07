@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow?: string; title: string; lead?: string; items: { title: string; text?: string }[]; dark?: boolean; id?: string }
+const { eyebrow, title, lead, items, dark = false, id = 'features' } = Astro.props;
+---
+<section class:list={['section', { 'section--dark': dark }]} id={id} aria-labelledby={`${id}-title`}>
+  <div class:list={['container', { 'on-dark': dark }]}>
+    <div class="section-head section-head--split">
+      <div class="stack" style="--stack:1rem">
+        {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+        <h2 class="h2" id={`${id}-title`} data-reveal style="--d:.05s" set:html={title} />
+      </div>
+      {lead && <p class="lead" data-reveal style="--d:.1s">{lead}</p>}
+    </div>
+    <ul role="list" class="feat">
+      {items.map((it, i) => (
+        <li class="feat__item" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+          <span class="feat__icon"><Icon name="check" size={20} /></span>
+          <div>
+            <p class="feat__title">{it.title}</p>
+            {it.text && <p class="feat__text">{it.text}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .feat {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 0 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .on-dark .feat {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .feat__item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .on-dark .feat__item {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .feat__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--teal-50);
+    color: var(--teal-ink);
+  }
+  .on-dark .feat__icon {
+    background: rgba(21, 221, 248, 0.1);
+    color: var(--cyan);
+  }
+  .feat__title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    padding-top: 0.45rem;
+  }
+  .on-dark .feat__title {
+    color: #fff;
+  }
+  .feat__text {
+    margin-top: 0.35rem;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .on-dark .feat__text {
+    color: var(--on-dark-muted);
+  }
+</style>

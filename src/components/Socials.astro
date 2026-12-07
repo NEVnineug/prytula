@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { site, telHref } from '../data/site';
+interface Props { class?: string; withPhone?: boolean }
+const { class: cls, withPhone = false } = Astro.props;
+const items = [
+  ...(withPhone ? [{ name: 'phone', href: telHref, label: 'Зателефонувати' }] : []),
+  { name: 'instagram', href: site.socials.instagram, label: 'Instagram' },
+  { name: 'facebook', href: site.socials.facebook, label: 'Facebook' },
+  { name: 'telegram', href: site.socials.telegram, label: 'Telegram' },
+  { name: 'viber', href: site.socials.viber, label: 'Viber' },
+  { name: 'whatsapp', href: site.socials.whatsapp, label: 'WhatsApp' },
+  { name: 'messenger', href: site.socials.messenger, label: 'Messenger' },
+];
+---
+<ul role="list" class:list={['socials', cls]}>
+  {items.map((i) => (
+    <li>
+      <a href={i.href} aria-label={i.label} title={i.label} target={i.href.startsWith('http') ? '_blank' : undefined} rel={i.href.startsWith('http') ? 'noopener' : undefined}>
+        <Icon name={i.name} size={18} />
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    color: var(--navy);
+    transition: background-color 0.25s var(--ease), border-color 0.25s, color 0.25s, transform 0.25s var(--ease);
+  }
+  .socials a:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--navy-950);
+    transform: translateY(-2px);
+  }
+  :global(.on-dark) .socials a {
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+  :global(.on-dark) .socials a:hover {
+    border-color: var(--teal);
+    color: var(--navy-950);
+  }
+</style>

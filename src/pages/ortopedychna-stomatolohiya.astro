@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import PriceSection from '../components/PriceSection.astro';
+import DoctorsSection from '../components/DoctorsSection.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Icon from '../components/Icon.astro';
+import { doctorsFor } from '../data/team';
+import { findPrices } from '../data/prices';
+import heroImg from '../assets/services/orthopedics.jpg';
+import v1a from '../assets/cases/veneers-1-after.jpg';
+import v1b from '../assets/cases/veneers-1-before.jpg';
+import v2a from '../assets/cases/veneers-2-after.jpg';
+import v2b from '../assets/cases/veneers-2-before.jpg';
+
+const svc = 'Ортопедична стоматологія';
+const prices = findPrices('inshe', 'Коронка', 'Вініри', 'Протез', 'Імплантація');
+---
+<Layout
+  title="Ортопедична стоматологія у Львові — коронки, вініри, протези | Prytula Dental Studio"
+  description="Протезування зубів у Львові: коронки від 5 000 грн, вініри від 13 000 грн за зуб, знімні протези від 7 000 грн, коронки на імплантах. Роботи до/після. Prytula Dental Studio."
+  ogImage={v2a}
+  bookingService={svc}
+>
+  <PageHero
+    eyebrow="Ортопедична стоматологія"
+    title="Коронки, вініри <em>та протези</em>"
+    lead="Відновлюємо форму, функцію та естетику зубів — від одиночної коронки до вінірів і знімних протезів, зокрема коронки на імплантах."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Ортопедична стоматологія' }]}
+    image={heroImg}
+    imageAlt="Модель щелепи з керамічними реставраціями Prytula Dental Studio"
+    bookingService={svc}
+    secondary={{ label: 'Роботи до / після', href: '#cases' }}
+    facts={[
+      { value: 'від 5 000 грн', label: 'коронка' },
+      { value: 'від 13 000 грн', label: 'вінір, за зуб' },
+      { value: 'від 7 000 грн', label: 'знімний протез' },
+    ]}
+  />
+
+  <section class="section" id="cases" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Вініри до / після</p>
+          <h2 class="h2" id="cases-title" data-reveal style="--d:.05s">Нова форма й колір <em>усмішки</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Роботи наших лікарів. Потягніть повзунок, щоб порівняти стан до лікування і після.</p>
+      </div>
+      <div class="ba-grid">
+        <div data-reveal><BeforeAfter before={v2b} after={v2a} alt="Вініри, робота 1: зуби пацієнта до та після лікування" /></div>
+        <div data-reveal style="--d:.08s"><BeforeAfter before={v1b} after={v1a} alt="Вініри, робота 2: зуби пацієнта до та після лікування" /></div>
+      </div>
+      <a class="link-arrow more" href="/portfolio">Усі роботи<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <PriceSection items={prices} bookingService={svc} title="Вартість <em>протезування</em>" />
+  <DoctorsSection members={doctorsFor('orthopedics')} title="Лікарі-<em>ортопеди</em>" />
+  <CtaBand service={svc} />
+  <RelatedServices exclude="/ortopedychna-stomatolohiya" />
+</Layout>
+<style>
+  .ba-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .ba-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .more {
+    margin-top: 2rem;
+  }
+</style>

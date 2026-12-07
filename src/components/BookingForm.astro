@@ -1,0 +1,228 @@
+---
+import Icon from './Icon.astro';
+import { site, telHref } from '../data/site';
+import { services } from '../data/services';
+
+interface Props {
+  lang?: 'uk' | 'en';
+  variant?: 'full' | 'quick';
+  uid?: string;
+  service?: string;
+  submitLabel?: string;
+  class?: string;
+}
+const { lang = 'uk', variant = 'full', uid = 'bf', service, submitLabel, class: cls } = Astro.props;
+const en = lang === 'en';
+const t = en
+  ? {
+      name: 'Name',
+      namePh: 'Your name',
+      phone: 'Phone number',
+      service: 'Service',
+      servicePh: 'Choose a service (optional)',
+      consult: 'Consultation',
+      other: 'Not sure / other',
+      date: 'Preferred appointment date',
+      msg: 'Brief description of the reason and preferred time',
+      msgPh: 'For example: toothache, weekday evenings',
+      submit: 'Request an appointment',
+      sending: 'Sending…',
+      okTitle: 'Thank you!',
+      okText: 'The clinic administrator will contact you shortly to confirm the visit or offer another date and time.',
+      chooseTitle: 'Almost done — send your request',
+      chooseText: 'Choose a convenient way. The message is already filled in.',
+      wa: 'Send via WhatsApp',
+      mail: 'Send by e-mail',
+      orCall: 'or call us',
+      errTitle: 'Couldn’t send the form',
+      errText: 'Please try again later or call us.',
+      again: 'Send another request',
+    }
+  : {
+      name: 'Ім’я та прізвище',
+      namePh: 'Як до вас звертатися',
+      phone: 'Номер телефону',
+      service: 'Послуга',
+      servicePh: 'Оберіть послугу',
+      consult: 'Консультація',
+      other: 'Не знаю / інше',
+      date: 'Бажана дата візиту',
+      msg: 'Коротко про причину звернення та зручний час',
+      msgPh: 'Наприклад: болить зуб, зручно у будні після 18:00',
+      submit: submitLabel ?? 'Надіслати заявку',
+      sending: 'Надсилаємо…',
+      okTitle: 'Щиро дякуємо!',
+      okText: 'Адміністратор клініки зв’яжеться з вами найближчим часом, щоб підтвердити візит або запропонувати іншу дату та час.',
+      chooseTitle: 'Майже готово — надішліть заявку',
+      chooseText: 'Оберіть зручний спосіб. Повідомлення вже заповнене.',
+      wa: 'Надіслати у WhatsApp',
+      mail: 'Надіслати на e-mail',
+      orCall: 'або зателефонуйте',
+      errTitle: 'Не вдалося надіслати форму',
+      errText: 'Спробуйте, будь ласка, пізніше або зателефонуйте нам.',
+      again: 'Надіслати ще одну заявку',
+    };
+const full = variant === 'full';
+---
+<form
+  class:list={['booking-form', `booking-form--${variant}`, cls]}
+  data-booking-form
+  data-endpoint={site.formEndpoint}
+  data-lang={lang}
+  data-email={site.email}
+  data-wa={site.phone.replace('+', '')}
+  novalidate
+>
+  <div class="booking-form__fields" data-form-fields>
+    {full && (
+      <div class="field">
+        <label for={`${uid}-name`}>{t.name} <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id={`${uid}-name`} name="name" type="text" autocomplete="name" placeholder={t.namePh} required minlength="2" aria-describedby={`${uid}-name-err`} />
+        <p class="field__error" id={`${uid}-name-err`} data-error-for="name" aria-live="polite"></p>
+      </div>
+    )}
+    <div class="field">
+      <label for={`${uid}-phone`}>{t.phone} <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id={`${uid}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required aria-describedby={`${uid}-phone-err`} data-phone />
+      <p class="field__error" id={`${uid}-phone-err`} data-error-for="phone" aria-live="polite"></p>
+    </div>
+    {!full && (
+      <div class="field">
+        <label for={`${uid}-name`}>{en ? 'Name' : 'Ім’я'}</label>
+        <input class="input" id={`${uid}-name`} name="name" type="text" autocomplete="given-name" placeholder={t.namePh} />
+      </div>
+    )}
+    {full && (
+      <div class="booking-form__row">
+        <div class="field">
+          <label for={`${uid}-service`}>{t.service}</label>
+          <select class="input" id={`${uid}-service`} name="service">
+            <option value="">{t.servicePh}</option>
+            <option value={t.consult} selected={service === t.consult}>{t.consult}</option>
+            {services.map((s) => {
+              const v = en ? s.titleEn : s.title;
+              return <option value={v} selected={service === v}>{v}</option>;
+            })}
+            {!en && <option value="Елайнери" selected={service === 'Елайнери'}>Елайнери</option>}
+            <option value={t.other}>{t.other}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={`${uid}-date`}>{t.date}</label>
+          <input class="input" id={`${uid}-date`} name="date" type="date" data-date aria-describedby={`${uid}-date-hint`} />
+          <p class="field__hint" id={`${uid}-date-hint`} data-date-hint aria-live="polite"></p>
+        </div>
+      </div>
+    )}
+    {full && (
+      <div class="field">
+        <label for={`${uid}-msg`}>{t.msg}</label>
+        <textarea class="input" id={`${uid}-msg`} name="message" rows="3" placeholder={t.msgPh}></textarea>
+      </div>
+    )}
+    {!full && service && <input type="hidden" name="service" value={service} />}
+    <div class="hp" aria-hidden="true">
+      <label for={`${uid}-company`}>Company</label>
+      <input id={`${uid}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <button class="btn btn--block booking-form__submit" type="submit" data-label={t.submit} data-sending={t.sending}>
+      <span data-submit-label>{t.submit}</span>
+      <Icon name="arrow-right" size={18} />
+    </button>
+  </div>
+
+  <div class="booking-form__state" data-state="choose" hidden tabindex="-1">
+    <p class="booking-form__state-title">{t.chooseTitle}</p>
+    <p class="muted small">{t.chooseText}</p>
+    <div class="booking-form__choices">
+      <a class="btn" data-send-wa href="#" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.wa}</a>
+      <a class="btn btn--ghost" data-send-mail href="#"><Icon name="mail" size={18} />{t.mail}</a>
+    </div>
+    <p class="small muted">{t.orCall}: <a href={telHref}><strong>{site.phoneDisplay}</strong></a></p>
+  </div>
+
+  <div class="booking-form__state" data-state="success" hidden tabindex="-1">
+    <span class="booking-form__ok" aria-hidden="true"><Icon name="check" size={26} /></span>
+    <p class="booking-form__state-title">{t.okTitle}</p>
+    <p class="muted">{t.okText}</p>
+    <button type="button" class="link-arrow" data-reset>{t.again}</button>
+  </div>
+
+  <div class="booking-form__state" data-state="error" hidden tabindex="-1">
+    <p class="booking-form__state-title">{t.errTitle}</p>
+    <p class="muted">{t.errText} <a href={telHref}><strong>{site.phoneDisplay}</strong></a></p>
+    <button type="button" class="link-arrow" data-reset>{en ? 'Try again' : 'Спробувати ще раз'}</button>
+  </div>
+</form>
+
+<style>
+  .booking-form__fields {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .booking-form__row {
+    display: grid;
+    gap: 1.1rem;
+  }
+  @media (min-width: 560px) {
+    .booking-form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .booking-form--quick .booking-form__fields {
+    gap: 0.9rem;
+  }
+  .booking-form__submit {
+    margin-top: 0.35rem;
+  }
+  .booking-form__submit[aria-busy='true'] {
+    opacity: 0.75;
+    pointer-events: none;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .booking-form__state {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+    outline: none;
+    animation: stateIn 0.5s var(--ease);
+  }
+  @keyframes stateIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .booking-form__state-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .booking-form__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .booking-form__ok {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--navy-950);
+  }
+  .booking-form__state button.link-arrow {
+    background: none;
+    border: 0;
+    border-bottom: 1.5px solid var(--teal);
+    padding: 0 0 2px;
+  }
+</style>

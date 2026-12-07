@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureList from '../components/FeatureList.astro';
+import PriceSection from '../components/PriceSection.astro';
+import DoctorsSection from '../components/DoctorsSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import { doctorsFor } from '../data/team';
+import { findPrices } from '../data/prices';
+import heroImg from '../assets/services/therapy.jpg';
+
+const svc = 'Терапевтична стоматологія';
+const prices = [
+  ...findPrices('zahalna', 'Пломба', 'Реставрація', 'Професійна гігієна', 'Анестезія', 'Рентген', 'Кофердам'),
+  ...findPrices('konsultatsiya', 'Огляд / консультація лікаря-стоматолога'),
+];
+---
+<Layout
+  title="Терапевтична стоматологія у Львові — лікування карієсу, пломби, гігієна | Prytula Dental Studio"
+  description="Лікування карієсу, фотополімерні пломби від 1 700 грн, реставрації зубів, професійна гігієна від 1 700 грн у Львові. Ізоляція кофердамом, рентген-контроль. Prytula Dental Studio."
+  ogImage={heroImg}
+  bookingService={svc}
+>
+  <PageHero
+    eyebrow="Терапевтична стоматологія"
+    title="Лікування зубів <em>для дорослих і дітей</em>"
+    lead="Лікуємо карієс, відновлюємо зуби фотополімерними пломбами та реставраціями, проводимо професійну гігієну й профілактику пародонтиту."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Терапевтична стоматологія' }]}
+    image={heroImg}
+    imageAlt="Лікарка Prytula Dental Studio лікує зуби пацієнтці"
+    imageFocus="55% 40%"
+    bookingService={svc}
+    secondary={{ label: 'Ціни', href: '#prices' }}
+    facts={[
+      { value: 'від 1 700 грн', label: 'фотополімерна пломба' },
+      { value: '2 000–3 000 грн', label: 'реставрація зуба' },
+      { value: 'від 1 700 грн', label: 'професійна гігієна' },
+    ]}
+  />
+  <FeatureList
+    eyebrow="Що ми робимо"
+    title="Від пломби до <em>профілактики</em>"
+    lead="Терапевти клініки ведуть дорослих і маленьких пацієнтів — від лікування карієсу до індивідуального плану гігієни."
+    items={[
+      { title: 'Лікування карієсу', text: 'Фотополімерні пломби при поверхневому, середньому та глибокому карієсі.' },
+      { title: 'Естетична реставрація', text: 'Відновлення форми премолярів, молярів і фронтальних зубів.' },
+      { title: 'Професійна гігієна', text: 'Чистка за рівнем складності для попередження захворювань ясен і пародонтиту.' },
+      { title: 'Пародонтологія', text: 'Складання пародонтологічної карти і плану лікування, різні типи кюретажу.' },
+      { title: 'Уроки індивідуальної гігієни', text: 'Підбір догляду вдома, щоб результат лікування тримався довше.' },
+      { title: 'Ізоляція та контроль', text: 'Кофердам / OptraGate для ізоляції зуба, рентген і радіовізіограф для діагностики.' },
+    ]}
+  />
+  <PriceSection items={prices} bookingService={svc} />
+  <DoctorsSection members={doctorsFor('therapy')} title="Лікарі-<em>терапевти</em>" lead="Лікарі, які спеціалізуються на терапевтичному лікуванні дорослих і дітей." />
+  <CtaBand service={svc} />
+  <RelatedServices exclude="/terapevtychna-stomatolohiya" />
+</Layout>

@@ -1,0 +1,407 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CaseGallery from '../components/CaseGallery.astro';
+import DoctorSpotlight from '../components/DoctorSpotlight.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Icon from '../components/Icon.astro';
+import { team } from '../data/team';
+
+import heroImg from '../assets/team/andriy-sloboda.jpg';
+import straumann from '../assets/pages/implant-straumann.jpg';
+import alpha from '../assets/pages/implant-alphadent.jpg';
+import osstem from '../assets/pages/implant-osstem.jpg';
+import collage from '../assets/cases/implant-1.jpg';
+import implantPath from '../assets/cases/implant-path.jpg';
+
+const systems = [
+  { name: 'Straumann', country: 'Швейцарія', price: '700 €', img: straumann, fit: 'cover', text: 'Найкраще рішення для зони усмішки та складних випадків — має найшвидший термін приживлення.' },
+  { name: 'Alpha Dent', country: 'Німеччина', price: '450 €', img: alpha, fit: 'contain', text: 'Надійний європейський стандарт із високою первинною стабільністю.' },
+  { name: 'Osstem', country: 'Південна Корея', price: '400 €', img: osstem, fit: 'contain', text: 'Чудове, перевірене часом співвідношення ціни та якості для відновлення жувальної групи зубів.' },
+];
+
+const guarantees = [
+  { icon: 'shield-check', title: '100% гарантія на приживлення', text: 'У разі рідкісного відторгнення на першому етапі клініка проводить повторну імплантацію повністю за свій рахунок.' },
+  { icon: 'award', title: '2 роки гарантії на другий етап', text: 'На ортопедичну частину — конструкцію коронки та її фіксацію на абатменті — за умови профілактичних візитів щопівроку.' },
+  { icon: 'heart-handshake', title: 'Імплант — на все життя', text: 'Титановий імплант встановлюється на все життя, а виробники надають довічну гарантію на матеріал.' },
+];
+
+const faq = [
+  { q: 'Чи боляче встановлювати імплант?', a: '<p>Абсолютно ні. Встановлення одного імпланта триває <strong>20–40 хвилин</strong> і проводиться під ефективною місцевою анестезією. Пацієнти відчувають лише легку вібрацію — за відчуттями це навіть простіше, ніж лікування складного карієсу чи каналів. Після завершення дії анестезії можливий незначний дискомфорт, який легко знімається звичайним знеболювальним.</p>' },
+  { q: 'Скільки приживається імплант і коли з’явиться новий зуб?', a: '<p>Повне приживлення (остеоінтеграція) штучного кореня в кістці триває в середньому <strong>від 2 місяців для нижньої щелепи</strong> та <strong>3–4 місяці для верхньої</strong>. У цей період ви не ходите з «діркою» — за потреби ми встановлюємо тимчасову естетичну коронку. Постійна коронка фіксується після повного приживлення.</p>' },
+  { q: 'Який відсоток приживлення і чи буває відторгнення?', a: '<p>Сучасна стоматологія має надзвичайно високу статистику успіху: імпланти приживаються у <strong>97–99%</strong> випадків. Відторгнення трапляється вкрай рідко — через індивідуальні особливості організму або серйозні хронічні захворювання в стадії загострення. Перед операцією ми ретельно проводимо діагностику (КТ), щоб виключити всі ризики.</p>' },
+  { q: 'Що робити, якщо для імплантації не вистачає кістки?', a: '<p>Це дуже поширена ситуація, особливо якщо зуб видалили давно: без навантаження кісткова тканина з часом тоншає. Проте це не протипоказання — наш хірург успішно проводить нарощування кістки (кісткову пластику або синус-ліфтинг на верхній щелепі) одночасно зі встановленням імпланта або як окремий підготовчий етап.</p>' },
+  { q: 'Що краще обрати: Straumann, Alpha Dent чи Osstem?', a: '<p>Вибір системи залежить від вашої клінічної ситуації (об’єму кістки, розташування зуба) та бюджету:</p><ul><li><strong>Straumann (Швейцарія)</strong> — найкраще рішення для зони усмішки та складних випадків, адже має найшвидший термін приживлення.</li><li><strong>Alpha Dent (Німеччина)</strong> — надійний європейський стандарт із високою первинною стабільністю.</li><li><strong>Osstem (Південна Корея)</strong> — чудове, перевірене часом співвідношення ціни та якості для відновлення жувальної групи зубів.</li></ul><p>На безкоштовній консультації хірург підбере систему, яка підійде саме вам.</p>' },
+  { q: 'Скільки служить зубний імплант?', a: '<p>Титановий імплант (штучний корінь) встановлюється на все життя, а виробники надають довічну гарантію на матеріал. Проте його довговічність залежить від здоров’я навколишніх тканин. Головна загроза — <strong>періімплантит</strong>: запалення ясен і кістки навколо імпланта через накопичення бактеріального нальоту, що може призвести до руйнування кістки та втрати імпланта.</p><p>Саме тому професійна гігієна в клініці <strong>кожні 6 місяців</strong> є обов’язковою умовою для збереження здоров’я тканин і чинності гарантійних зобов’язань.</p><p>Коронку на імпланті (металокераміка чи цирконій) за потреби замінюють через 10–15 років через її природне фізичне зношування.</p>' },
+];
+
+const care = [
+  { title: 'Перша доба', items: [['Прикладати холод', 'за призначенням лікаря'], ['Притиснути марлевим тампоном', '20–30 хвилин'], ['Їсти через 2–3 години', 'їжа не гаряча']] },
+  { title: 'Догляд та гігієна', items: [['Чистити зуби від завтра', 'ультрам’яка щітка'], ['Неінтенсивне ополіскування', 'хлоргексидин 0,12%'], ['Не торкатися рани', 'руками або предметами']] },
+  { title: 'Обмеження та відновлення', items: [['Не палити та не вживати алкоголь', 'мінімум 2 години'], ['Хірургічні шви знімаються', 'через 7–10 днів'], ['Знизити фізичну активність', 'на 3–7 днів']] },
+];
+const surgeon = team.find((m) => m.id === 'andriy-sloboda')!;
+---
+<Layout
+  title="Імплантація зубів у Львові — Straumann, Alpha Dent, Osstem | Prytula Dental Studio"
+  description="Імплантація зубів у Львові: імпланти Straumann (700 €), Alpha Dent (450 €), Osstem (400 €). 100% гарантія на приживлення, кісткова пластика, синус-ліфтинг. Хірург-імплантолог з 11-річним досвідом."
+  ogImage={collage}
+  bookingService="Хірургія та імплантологія"
+>
+  <PageHero
+    eyebrow="Хірургія та імплантологія"
+    title="Зубні імпланти у клініці <em>Prytula Dental Studio</em>"
+    lead="Імплантуємо трьома системами провідних світових виробників на вибір пацієнта. Перед операцією — ретельна діагностика (КТ), після — 100% гарантія на приживлення."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Імплантація' }]}
+    image={heroImg}
+    imageAlt="Андрій Слобода — хірург-стоматолог, імплантолог Prytula Dental Studio"
+    imageFocus="50% 25%"
+    bookingService="Хірургія та імплантологія"
+    secondary={{ label: 'Системи та ціни', href: '#systems' }}
+    facts={[
+      { value: '20–40 хв', label: 'встановлення одного імпланта' },
+      { value: '97–99%', label: 'імплантів приживаються' },
+      { value: 'від 400 €', label: 'імплант, 1-й етап' },
+    ]}
+  />
+
+  <section class="section" id="systems" aria-labelledby="systems-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Системи імплантації</p>
+          <h2 class="h2" id="systems-title" data-reveal style="--d:.05s">Імпланти, <em>які ми встановлюємо</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Систему хірург підбирає під вашу клінічну ситуацію — об’єм кістки, розташування зуба — та бюджет.</p>
+      </div>
+      <ul role="list" class="sys">
+        {systems.map((s, i) => (
+          <li class="sys__item" data-reveal style={`--d:${i * 0.06}s`}>
+            <div class="sys__img media">
+              <Image src={s.img} alt={`Імплант ${s.name}`} widths={[320, 480, 720]} sizes="(min-width: 1000px) 33vw, 100vw" style={`object-fit:${s.fit}`} />
+            </div>
+            <div class="sys__body">
+              <p class="sys__country">{s.country}</p>
+              <h3 class="sys__name">Імплант {s.name}</h3>
+              <p class="sys__text">{s.text}</p>
+              <p class="sys__price"><strong>{s.price}</strong><span>1-й етап</span></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul role="list" class="sys__notes small muted">
+        <li>* Вартість 2-го етапу залежить від типу коронки.</li>
+        <li>* Розрахунок у гривнях за курсом обміну.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="gar-title">
+    <div class="container on-dark">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Гарантії нашої студії</p>
+          <h2 class="h2" id="gar-title" data-reveal style="--d:.05s">Гарантії <em>на імплантацію</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Умова гарантії — професійна гігієна в клініці кожні 6 місяців: вона захищає тканини навколо імпланта від періімплантиту.</p>
+      </div>
+      <ul role="list" class="gar">
+        {guarantees.map((g, i) => (
+          <li class="gar__item" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="gar__icon"><Icon name={g.icon} size={24} /></span>
+            <h3 class="gar__title">{g.title}</h3>
+            <p class="gar__text">{g.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div class="faq-wrap__head">
+        <p class="eyebrow" data-reveal>Популярні питання</p>
+        <h2 class="h2" id="faq-title" data-reveal style="--d:.05s">Зубні імпланти: <em>часті запитання</em></h2>
+        <p class="muted" data-reveal style="--d:.1s">Не знайшли потрібного? Надішліть запит — ми зв’яжемося з вами найближчим часом.</p>
+        <div class="faq-wrap__actions" data-reveal style="--d:.15s">
+          <a class="btn" href="/kontakty#booking" data-booking data-booking-service="Хірургія та імплантологія">Записатися на візит</a>
+          <a class="btn btn--ghost" href="tel:+380970008015"><Icon name="phone" size={18} />Зателефонувати</a>
+        </div>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="section" id="care" aria-labelledby="care-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Пам’ятка пацієнту</p>
+          <h2 class="h2" id="care-title" data-reveal style="--d:.05s">Рекомендації після <em>імплантації та видалення</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Збережіть цю сторінку або роздрукуйте — і дотримуйтеся порад у перші дні після процедури. Ми піклуємося про вас!</p>
+      </div>
+      <div class="care">
+        {care.map((c, i) => (
+          <section class="care__col" data-reveal style={`--d:${i * 0.08}s`} aria-label={c.title}>
+            <h3 class="care__title"><span>{String(i + 1).padStart(2, '0')}</span>{c.title}</h3>
+            <ul role="list">
+              {c.items.map(([a, b]) => (
+                <li><Icon name="check" size={18} /><span><strong>{a}</strong><span>{b}</span></span></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p class="care__print"><button type="button" class="link-arrow" onclick="window.print()">Роздрукувати пам’ятку<Icon name="file-text" /></button></p>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="cases" aria-labelledby="cases-title">
+    <div class="container case">
+      <div class="case__copy">
+        <p class="eyebrow" data-reveal>Портфоліо</p>
+        <h2 class="h2" id="cases-title" data-reveal style="--d:.05s">Імплантація <em>до / після</em></h2>
+        <p class="lead" data-reveal style="--d:.1s">Клінічний шлях відновлення: діагностика та планування, встановлення імпланта, приживлення та контроль, остаточна естетика.</p>
+        <ol role="list" class="case__steps" data-reveal style="--d:.15s">
+          <li>Діагностика та планування</li>
+          <li>Безболісне встановлення</li>
+          <li>Приживлення та контроль</li>
+          <li>Остаточна естетика</li>
+        </ol>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <CaseGallery columns={1} ratio="1336 / 1090" items={[{ src: implantPath, alt: 'Клінічний шлях відновлення зуба імплантом: від діагностики до остаточної естетики' }]} />
+      </div>
+    </div>
+  </section>
+
+  <DoctorSpotlight member={surgeon} eyebrow="Ваш хірург-імплантолог" bookingService="Хірургія та імплантологія" />
+  <CtaBand title="Запишіться на консультацію імплантолога" service="Хірургія та імплантологія" />
+  <RelatedServices exclude="/implant" />
+</Layout>
+
+<style>
+  .sys {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .sys__item {
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--paper);
+    transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .sys__item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .sys__img {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+    background: #fff;
+  }
+  .sys__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .sys__country {
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-ink);
+  }
+  .sys__name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sys__text {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .sys__price {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .sys__price strong {
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .sys__price span {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .sys__notes {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+  @media (min-width: 900px) {
+    .sys {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .gar {
+    display: grid;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .gar__item {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+    background: var(--navy-900);
+  }
+  .gar__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(21, 221, 248, 0.1);
+    color: var(--cyan);
+  }
+  .gar__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.015em;
+  }
+  .gar__text {
+    font-size: var(--fs-sm);
+    color: var(--on-dark-muted);
+    line-height: 1.6;
+  }
+  @media (min-width: 900px) {
+    .gar {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .care {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .care__col {
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    background: var(--mist);
+    border-radius: var(--r-lg);
+  }
+  .care__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.25rem;
+  }
+  .care__title span {
+    font-size: var(--fs-xs);
+    color: var(--teal-ink);
+  }
+  .care__col ul {
+    display: grid;
+    gap: 1rem;
+  }
+  .care__col li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .care__col li :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--teal-ink);
+  }
+  .care__col li > span {
+    display: grid;
+    line-height: 1.4;
+  }
+  .care__col li strong {
+    font-weight: 650;
+  }
+  .care__col li span span {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .care__print {
+    margin-top: 1.75rem;
+  }
+  .care__print button {
+    background: none;
+    border-width: 0 0 1.5px;
+    padding: 0 0 2px;
+  }
+  @media (min-width: 900px) {
+    .care {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .case {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .case__copy {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .case__steps {
+    counter-reset: st;
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .case__steps li {
+    counter-increment: st;
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    font-weight: 600;
+  }
+  .case__steps li::before {
+    content: counter(st);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--navy-950);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    flex: none;
+  }
+  @media (min-width: 1000px) {
+    .case {
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+  @media print {
+    :global(.site-header),
+    :global(.footer),
+    :global(.action-bar),
+    :global(main > *:not(#care)) {
+      display: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import CaseGallery from '../components/CaseGallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+
+import v1a from '../assets/cases/veneers-1-after.jpg';
+import v1b from '../assets/cases/veneers-1-before.jpg';
+import v2a from '../assets/cases/veneers-2-after.jpg';
+import v2b from '../assets/cases/veneers-2-before.jpg';
+import c1 from '../assets/cases/braces-1.jpg';
+import c2 from '../assets/cases/braces-2.jpg';
+import c3 from '../assets/cases/braces-3.jpg';
+import c4 from '../assets/cases/braces-4.jpg';
+import imp from '../assets/cases/implant-path.jpg';
+
+const tabs = [
+  { id: 'veneers', label: 'Вініри', n: 2 },
+  { id: 'braces', label: 'Брекети', n: 4 },
+  { id: 'implants', label: 'Імплантація', n: 1 },
+];
+---
+<Layout
+  title="Роботи до та після — вініри, брекети, імпланти | Prytula Dental Studio"
+  description="Портфоліо стоматології Prytula Dental Studio у Львові: фото до та після встановлення вінірів, ортодонтичного лікування брекетами та імплантації зубів."
+  ogImage={v2a}
+>
+  <PageHero
+    eyebrow="Портфоліо"
+    title="Роботи <em>до / після</em>"
+    lead="Реальні результати лікування в Prytula Dental Studio: естетичні реставрації вінірами, ортодонтичне лікування брекет-системами та імплантація."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Роботи' }]}
+    primaryLabel="Записатися на консультацію"
+  />
+
+  <nav class="tabs" aria-label="Розділи портфоліо">
+    <div class="container">
+      <ul role="list" class="tabs__list">
+        {tabs.map((t) => <li><a href={`#${t.id}`}>{t.label}<span>{t.n}</span></a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" id="veneers" aria-labelledby="veneers-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Ортопедія · естетика</p>
+          <h2 class="h2" id="veneers-title" data-reveal style="--d:.05s">Вініри <em>до / після</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Потягніть повзунок або скористайтеся клавішами-стрілками, щоб порівняти.</p>
+      </div>
+      <div class="ba-grid">
+        <figure data-reveal><BeforeAfter before={v2b} after={v2a} alt="Вініри, робота 1: зуби пацієнта до та після лікування" eager /><figcaption>Вініри · робота 1</figcaption></figure>
+        <figure data-reveal style="--d:.08s"><BeforeAfter before={v1b} after={v1a} alt="Вініри, робота 2: зуби пацієнта до та після лікування" /><figcaption>Вініри · робота 2</figcaption></figure>
+      </div>
+      <a class="link-arrow more" href="/ortopedychna-stomatolohiya">Ортопедична стоматологія та ціни<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="braces" aria-labelledby="braces-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Ортодонтія</p>
+          <h2 class="h2" id="braces-title" data-reveal style="--d:.05s">Брекет-системи <em>до / після</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Натисніть на фото, щоб переглянути кейс у повному розмірі.</p>
+      </div>
+      <CaseGallery
+        items={[
+          { src: c1, alt: 'Кейс 1: лікування брекетами, до та після', caption: 'Кейс 1' },
+          { src: c2, alt: 'Кейс 2: лікування брекетами, до та після', caption: 'Кейс 2' },
+          { src: c3, alt: 'Кейс 3: лікування брекетами, до та після', caption: 'Кейс 3' },
+          { src: c4, alt: 'Кейс 4: лікування брекетами, до та після', caption: 'Кейс 4' },
+        ]}
+      />
+      <a class="link-arrow more" href="/breketi">Брекет-системи та ціни<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <section class="section" id="implants" aria-labelledby="implants-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Хірургія</p>
+          <h2 class="h2" id="implants-title" data-reveal style="--d:.05s">Імплантація <em>до / після</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Клінічний шлях відновлення: діагностика і планування, встановлення, приживлення та контроль, остаточна естетика.</p>
+      </div>
+      <div class="implant-case"><CaseGallery columns={1} ratio="1336 / 1090" items={[{ src: imp, alt: 'Імплантація зуба: клінічний шлях від діагностики до остаточної естетики' }]} /></div>
+      <a class="link-arrow more" href="/implant">Імплантація та ціни<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <CtaBand title="Хочете такий самий результат?" text="Залиште номер — адміністратор запише вас на консультацію, де лікар оцінить ситуацію та запропонує план лікування." />
+</Layout>
+<style>
+  .implant-case {
+    max-width: 860px;
+  }
+  .tabs {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs__list {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-block: 0.75rem;
+    scrollbar-width: none;
+  }
+  .tabs__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-weight: 650;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .tabs__list a:hover {
+    border-color: var(--teal);
+    background: var(--teal-50);
+  }
+  .tabs__list span {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .ba-grid {
+    display: grid;
+    gap: 2rem 1.5rem;
+  }
+  .ba-grid figcaption {
+    margin-top: 0.85rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .more {
+    margin-top: 2rem;
+  }
+  @media (min-width: 900px) {
+    .ba-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  :global(html) {
+    scroll-padding-top: calc(var(--header-h) + 80px);
+  }
+</style>

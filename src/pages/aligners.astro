@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import DoctorSpotlight from '../components/DoctorSpotlight.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Icon from '../components/Icon.astro';
+import { team } from '../data/team';
+import heroImg from '../assets/pages/aligners.jpg';
+
+const steps = [
+  { n: '01', title: 'Консультація', text: 'Відвідайте нашого ортодонта та запитайте на консультації про елайнери. Лікар зробить необхідні фотографії та проведе сканування. Ви обговорите бажаний результат для вашої нової усмішки.' },
+  { n: '02', title: 'Схвалення', text: 'На наступному прийомі ви побачите 3D-візуалізацію вашої нової усмішки — покрокові зміни та кінцевий результат.' },
+  { n: '03', title: 'Лікування', text: 'Ви отримаєте гарну коробку з індивідуально виготовленими елайнерами. Носіть їх 22 години на добу, змінюючи кожні 10–14 днів. Досягти ідеальної усмішки легко!' },
+];
+const faq = [
+  { q: 'Чи варто мені носити елайнери?', a: '<p>Елайнери призначені для вирішення різноманітних ортодонтичних випадків — як простих, так і складних. Зверніться до лікаря-ортодонта: тільки лікар зможе оцінити вашу ситуацію та обрати найкраще рішення.</p>' },
+  { q: 'Як часто потрібно міняти елайнери?', a: '<p>Елайнери зазвичай змінюють <strong>кожні 10–14 днів</strong>, коли ви готові розпочати наступний етап лікування. Кожен випадок унікальний — лікар надасть усі необхідні рекомендації відповідно до вашого плану лікування.</p>' },
+  { q: 'Скільки годин на добу носити елайнери?', a: '<p>Для досягнення запланованого результату елайнери слід носити <strong>22 години на добу</strong>. Знімати їх потрібно лише під час їжі та чищення зубів.</p>' },
+  { q: 'Скільки триває вирівнювання зубів елайнерами?', a: '<p>Тривалість залежить від складності випадку. Середній час лікування CristaLine — <strong>від 12 до 18 місяців</strong>, хоча перші результати можна побачити вже через кілька тижнів. У легких випадках лікування може тривати лише 4 місяці.</p>' },
+  { q: 'Як побачити результат лікування ще до початку?', a: '<p>Це одна з ключових переваг елайнерів. На основі цифрового сканування ваших зубів створюється віртуальний 3D-план лікування (Setup). Ви побачите покрокове переміщення кожного зуба та кінцевий результат майбутньої усмішки на екрані комп’ютера ще до того, як буде виготовлено перший елайнер.</p>' },
+  { q: 'Чи можна займатися спортом в елайнерах?', a: '<p>Так, елайнери CristaLine ідеально підходять для активного способу життя: вони повністю безпечні під час бігу, фітнесу та занять у тренажерному залі. Якщо ж ви займаєтеся контактними видами спорту з підвищеним ризиком травм (бокс, бойові мистецтва, хокей), рекомендуємо знімати елайнери під час тренувань і носити спеціальну захисну спортивну капу.</p>' },
+];
+const ortho = team.find((m) => m.id === 'tetyana-fleshar')!;
+---
+<Layout
+  title="Елайнери CristaLine у Львові — прозорі капи | Prytula Dental Studio"
+  description="Вирівнювання зубів елайнерами CristaLine (Made in Germany) у Львові: 3D-план лікування до початку, заміна кап кожні 10–14 днів, лікування від 4 місяців. Prytula Dental Studio, вул. Виговського, 5Б."
+  ogImage={heroImg}
+  bookingService="Елайнери"
+>
+  <PageHero
+    eyebrow="Ортодонтія · Елайнери"
+    title="Елайнери <em>CristaLine</em> — надійне рішення для рівної усмішки"
+    lead="Прозорі знімні капи виробництва Німеччини. Ще до початку лікування ви побачите на екрані 3D-план і кінцевий результат вашої нової усмішки."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Елайнери' }]}
+    image={heroImg}
+    imageAlt="Прозорий елайнер CristaLine у руці пацієнтки, логотип Prytula Dental Studio"
+    imageFocus="70% 50%"
+    bookingService="Елайнери"
+    secondary={{ label: 'Як це працює', href: '#steps' }}
+    facts={[
+      { value: '12–18 міс.', label: 'середній термін лікування' },
+      { value: '10–14 днів', label: 'носіння одного елайнера' },
+      { value: '22 год', label: 'на добу — рекомендований час' },
+    ]}
+  />
+
+  <section class="section section--dark steps" id="steps" aria-labelledby="steps-title">
+    <div class="container on-dark">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Ви готові до нової усмішки?</p>
+          <h2 class="h2" id="steps-title" data-reveal style="--d:.05s">3 кроки до ідеальної усмішки <em>з Prytula Dental Studio</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Від першої консультації до коробки з вашими індивідуальними елайнерами.</p>
+      </div>
+      <ol role="list" class="steps__list">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="step__n">{s.n}</span>
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div class="faq-wrap__head">
+        <p class="eyebrow" data-reveal>Популярні питання</p>
+        <h2 class="h2" id="faq-title" data-reveal style="--d:.05s">Елайнери у Львові: <em>часті запитання</em></h2>
+        <p class="muted" data-reveal style="--d:.1s">Не знайшли потрібного? Надішліть запит — ми зв’яжемося з вами найближчим часом.</p>
+        <div class="faq-wrap__actions" data-reveal style="--d:.15s">
+          <a class="btn" href="/kontakty#booking" data-booking data-booking-service="Елайнери">Записатися на візит</a>
+          <a class="btn btn--ghost" href="tel:+380970008015"><Icon name="phone" size={18} />Зателефонувати</a>
+        </div>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="section switch" aria-label="Брекет-системи">
+    <div class="container">
+      <a href="/breketi" class="switch__card" data-reveal>
+        <span>
+          <span class="eyebrow">Інший варіант</span>
+          <span class="switch__title">Розглядаєте брекети? Порівняйте самолігуючі брекет-системи та ціни</span>
+        </span>
+        <span class="switch__arrow" aria-hidden="true"><Icon name="arrow-right" size={22} /></span>
+      </a>
+    </div>
+  </section>
+
+  <DoctorSpotlight member={ortho} eyebrow="Ваш ортодонт" bookingService="Елайнери" />
+  <CtaBand title="Дізнайтеся, чи підходять вам елайнери" text="Залиште номер — адміністратор запише вас на консультацію ортодонта, де лікар зробить фото, сканування й обговорить з вами бажаний результат." service="Елайнери" />
+  <RelatedServices exclude="/breketi" />
+</Layout>
+
+<style>
+  .steps__list {
+    display: grid;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .step {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    background: var(--navy-900);
+    transition: background-color 0.4s var(--ease);
+  }
+  .step:hover {
+    background: var(--navy-800);
+  }
+  .step__n {
+    font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--cyan);
+  }
+  .step__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+  .step__text {
+    color: var(--on-dark-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+  @media (min-width: 900px) {
+    .steps__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .switch {
+    padding-bottom: 0;
+  }
+  .switch__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-lg);
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease), background-color 0.3s;
+  }
+  .switch__card > span:first-child {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .switch__title {
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .switch__arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--navy-950);
+    transition: transform 0.4s var(--ease);
+  }
+  .switch__card:hover {
+    border-color: var(--teal);
+    background: var(--teal-50);
+  }
+  .switch__card:hover .switch__arrow {
+    transform: translateX(4px);
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  alt: string;
+  lang?: 'uk' | 'en';
+  class?: string;
+  sizes?: string;
+  eager?: boolean;
+}
+const { before, after, alt, lang = 'uk', class: cls, sizes = '(min-width: 1100px) 640px, 100vw', eager = false } = Astro.props;
+const en = lang === 'en';
+const L = en ? { b: 'Before', a: 'After', ctl: 'Compare before and after' } : { b: 'До', a: 'Після', ctl: 'Порівняти до та після' };
+---
+<figure class:list={['ba', cls]} data-compare style="--pos: 50%">
+  <Image src={after} alt={`${alt} — ${L.a.toLowerCase()}`} widths={[480, 800, 1200, 1600]} sizes={sizes} class="ba__img" loading={eager ? 'eager' : 'lazy'} draggable="false" />
+  <div class="ba__before" aria-hidden="false">
+    <Image src={before} alt={`${alt} — ${L.b.toLowerCase()}`} widths={[480, 800, 1200, 1600]} sizes={sizes} class="ba__img" loading={eager ? 'eager' : 'lazy'} draggable="false" />
+  </div>
+  <span class="ba__tag ba__tag--b" aria-hidden="true">{L.b}</span>
+  <span class="ba__tag ba__tag--a" aria-hidden="true">{L.a}</span>
+  <div class="ba__handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></span></div>
+  <input class="ba__range" type="range" min="0" max="100" value="50" aria-label={L.ctl} />
+</figure>
+<style>
+  .ba {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--mist-2);
+    aspect-ratio: 3 / 2;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  .ba :global(.ba__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .ba__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ba__tag {
+    position: absolute;
+    top: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(10, 25, 35, 0.72);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .ba__tag--b {
+    left: 1rem;
+  }
+  .ba__tag--a {
+    right: 1rem;
+    background: var(--teal);
+    color: var(--navy-950);
+  }
+  .ba__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+  .ba__handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    transform: translate(-50%, -50%);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s var(--ease);
+  }
+  .ba:hover .ba__handle span {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  .ba__range {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: ew-resize;
+    pointer-events: none;
+  }
+  .ba:has(.ba__range:focus-visible) {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+</style>

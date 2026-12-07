@@ -1,0 +1,10 @@
+# Netlify / Cloudflare Pages: старі шаблонні сторінки Weblium, яких більше немає
+/shop          /tsiny       301
+/en/shop       /en          301
+/en/services   /en#services 301
+/en/portfolio  /portfolio   301
+/en/reviews    /en          301
+/en/about-us   /en#about    301
+/en/contacts   /en#contacts 301
+/en/cosmetic-dentistry  /teeth-whitening  301
+/en/teeth-whitening     /teeth-whitening  301

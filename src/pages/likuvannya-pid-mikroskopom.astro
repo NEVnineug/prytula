@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureList from '../components/FeatureList.astro';
+import PriceSection from '../components/PriceSection.astro';
+import DoctorsSection from '../components/DoctorsSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Icon from '../components/Icon.astro';
+import { doctorsFor } from '../data/team';
+import { canalIncluded, findPrices, priceFootnotes } from '../data/prices';
+import heroImg from '../assets/services/microscope.jpg';
+import wideImg from '../assets/pages/microscope-wide.jpg';
+
+const svc = 'Лікування зубів під мікроскопом';
+---
+<Layout
+  title="Лікування каналів під мікроскопом у Львові — від 3 000 грн | Prytula Dental Studio"
+  description="Лікування та перелікування кореневих каналів під мікроскопом у Львові: від 3 000 грн за зуб, усе включено — анестезія, кофердам, рентген до, під час і після. Prytula Dental Studio."
+  ogImage={wideImg}
+  bookingService={svc}
+>
+  <PageHero
+    eyebrow="Ендодонтія під мікроскопом"
+    title="Лікування каналів <em>під мікроскопом</em>"
+    lead="Первинна ендодонтія та перелікування кореневих каналів зі збільшенням. У вартість уже входить кожен етап — від анестезії до контрольних рентген-знімків."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Лікування під мікроскопом' }]}
+    image={heroImg}
+    imageAlt="Ендодонтист Prytula Dental Studio працює з мікроскопом"
+    imageFocus="50% 35%"
+    bookingService={svc}
+    secondary={{ label: 'Ціни за зуб', href: '#prices' }}
+    facts={[
+      { value: 'від 3 000 грн', label: 'за зуб, усе включено' },
+      { value: '7 етапів', label: 'входять у вартість' },
+      { value: 'Рентген', label: 'до, під час і після лікування' },
+    ]}
+  />
+
+  <section class="section section--dark" aria-labelledby="incl-title">
+    <div class="container on-dark incl">
+      <div class="incl__copy">
+        <p class="eyebrow" data-reveal>Все включено</p>
+        <h2 class="h2" id="incl-title" data-reveal style="--d:.05s">Одна ціна — <em>без доплат</em> за маніпуляції</h2>
+        <p class="lead" data-reveal style="--d:.1s">{priceFootnotes.canals}</p>
+        <ul role="list" class="incl__list" data-reveal style="--d:.15s">
+          {canalIncluded.map((i, n) => <li><span>{String(n + 1).padStart(2, '0')}</span>{i}</li>)}
+        </ul>
+      </div>
+      <div class="incl__img media" data-reveal="fade">
+        <Image src={wideImg} alt="Лікування каналів зуба під дентальним мікроскопом" widths={[480, 800, 1200]} sizes="(min-width: 1000px) 45vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <FeatureList
+    eyebrow="Складні випадки"
+    title="Беремося за те, що <em>складно вилікувати</em>"
+    lead="Ендодонтисти клініки постійно вдосконалюють навички лікування каналів зі збільшенням."
+    items={[
+      { title: 'Видалення уламків інструментів', text: 'Добування інструментів, що залишилися в кореневих каналах.' },
+      { title: 'Закриття перфорацій', text: 'Відновлення стінки кореня зуба при перфораціях.' },
+      { title: 'Складні та склерозовані канали', text: 'Проходження вузьких, викривлених і склерозованих каналів.' },
+      { title: 'Перелікування каналів', text: 'Повторне лікування раніше запломбованих каналів під мікроскопом.' },
+      { title: 'Мікроскоп і бінокуляри', text: 'Лікування зі збільшенням — для точності на кожному етапі.' },
+      { title: 'Ізоляція кофердамом', text: 'Робоче поле захищене від слини й бактерій — вже у вартості.' },
+    ]}
+  />
+  <PriceSection items={findPrices('kanaly')} footnote={`* ${priceFootnotes.canals}`} bookingService={svc} title="Вартість лікування <em>за зуб</em>" />
+  <DoctorsSection members={doctorsFor('microscope')} title="Лікарі-<em>ендодонтисти</em>" />
+  <CtaBand title="Запишіться до ендодонтиста" service={svc} />
+  <RelatedServices exclude="/likuvannya-pid-mikroskopom" />
+</Layout>
+<style>
+  .incl {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .incl__copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .incl__copy .h2 {
+    color: #fff;
+  }
+  .incl__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 0.5rem;
+  }
+  .incl__list li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-weight: 600;
+  }
+  .incl__list span {
+    font-size: var(--fs-xs);
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .incl__img {
+    aspect-ratio: 4 / 4.4;
+    border-radius: var(--r-lg);
+  }
+  @media (min-width: 1000px) {
+    .incl {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+</style>

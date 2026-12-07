@@ -1,0 +1,28 @@
+---
+import { MARK_PATH, WORD_PATH } from '../data/logo-paths';
+interface Props {
+  variant?: 'horizontal' | 'stacked' | 'mark';
+  class?: string;
+  title?: string;
+}
+const { variant = 'horizontal', class: cls, title = 'Prytula Dental Studio' } = Astro.props;
+// Горизонтальна версія: знак (масштаб 0.35) + напис, вирівняні по центру.
+const s = 0.35;
+---
+{variant === 'horizontal' && (
+  <svg class:list={['logo', cls]} viewBox="0 0 3960 776" role="img" aria-label={title} fill="currentColor">
+    <g transform={`scale(${s})`}><path fill-rule="evenodd" d={MARK_PATH} /></g>
+    <g transform="translate(1265 51)"><path fill-rule="evenodd" d={WORD_PATH} /></g>
+  </svg>
+)}
+{variant === 'stacked' && (
+  <svg class:list={['logo', cls]} viewBox="0 0 2809 3104" role="img" aria-label={title} fill="currentColor">
+    <path fill-rule="evenodd" d={MARK_PATH} />
+    <g transform="translate(57 2431)"><path fill-rule="evenodd" d={WORD_PATH} /></g>
+  </svg>
+)}
+{variant === 'mark' && (
+  <svg class:list={['logo', cls]} viewBox="0 0 2809 2216" aria-hidden="true" fill="currentColor">
+    <path fill-rule="evenodd" d={MARK_PATH} />
+  </svg>
+)}

@@ -1,0 +1,189 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Socials from './Socials.astro';
+import OpenStatus from './OpenStatus.astro';
+import { site, telHref, mailHref } from '../data/site';
+import { footerNav } from '../data/nav';
+
+interface Props { lang?: 'uk' | 'en' }
+const { lang = 'uk' } = Astro.props;
+const en = lang === 'en';
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href={en ? '/en' : '/'} class="footer__logo" aria-label="Prytula Dental Studio"><Logo variant="stacked" /></a>
+        <p class="footer__tagline">{en ? 'Quality dental services from experienced doctors.' : 'Якісні стоматологічні послуги від досвідчених лікарів.'}</p>
+        <Socials />
+      </div>
+
+      {!en && footerNav.map((col) => (
+        <nav class="footer__col" aria-label={col.title}>
+          <p class="footer__title">{col.title}</p>
+          <ul role="list">
+            {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+
+      <div class="footer__col footer__contacts">
+        <p class="footer__title">{en ? 'Contacts' : 'Контакти'}</p>
+        <ul role="list">
+          <li>
+            <a class="footer__phone" href={telHref}>{site.phoneDisplay}</a>
+          </li>
+          <li><a href={mailHref}>{site.email}</a></li>
+          <li>
+            <a href={site.directionsUrl} target="_blank" rel="noopener">
+              {en ? `${site.address.cityEn}, ${site.address.streetEn}` : `${site.address.full}`}
+            </a>
+          </li>
+        </ul>
+        <dl class="footer__hours">
+          <div><dt>{en ? 'Mon – Fri' : 'Пн – Пт'}</dt><dd>9:00 – 21:00</dd></div>
+          <div><dt>{en ? 'Saturday' : 'Субота'}</dt><dd>9:00 – 15:00</dd></div>
+          <div><dt>{en ? 'Sunday' : 'Неділя'}</dt><dd>{en ? 'Closed' : 'Вихідний'}</dd></div>
+        </dl>
+        <OpenStatus lang={lang} />
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {site.founded}–{year} Prytula Dental Studio</p>
+      <p class="footer__legal">
+        {en
+          ? '© All photo and video materials belong to Prytula Dental Studio (FOP Prytula L.V.) and their owners and cannot be used without the consent of the owners.'
+          : '© Усі фото- та відеоматеріали належать Prytula Dental Studio (ФОП Притула Л. В.) та їхнім власникам і не можуть використовуватися без згоди власників.'}
+      </p>
+      <a class="footer__up" href="#top" aria-label={en ? 'Back to top' : 'Нагору'}><Icon name="arrow-up-right" size={18} /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer__brand :global(.socials) {
+    gap: 0.4rem;
+  }
+  .footer__brand :global(.socials a) {
+    width: 40px;
+    height: 40px;
+  }
+  .footer {
+    background: var(--navy-950);
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) 2rem;
+    font-size: var(--fs-sm);
+  }
+  .footer__top {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+  .footer__logo {
+    display: inline-block;
+    color: #fff;
+  }
+  .footer__logo :global(.logo) {
+    width: 132px;
+    height: auto;
+  }
+  .footer__tagline {
+    margin: 1.25rem 0 1.5rem;
+    max-width: 30ch;
+    color: var(--on-dark-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .footer__title {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+  }
+  .footer__col ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .footer__col a {
+    color: var(--on-dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer__col a:hover {
+    color: var(--cyan);
+  }
+  .footer__phone {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .footer__hours {
+    margin: 1.25rem 0 1rem;
+    display: grid;
+    gap: 0.35rem;
+    max-width: 260px;
+  }
+  .footer__hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    padding-bottom: 0.35rem;
+  }
+  .footer__hours dt {
+    color: var(--on-dark-muted);
+  }
+  .footer__hours dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .footer__bottom {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 2rem;
+    align-items: start;
+    color: var(--on-dark-muted);
+    font-size: var(--fs-xs);
+  }
+  .footer__legal {
+    grid-column: 1;
+    max-width: 80ch;
+  }
+  .footer__up {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    transition: border-color 0.2s, transform 0.3s var(--ease);
+  }
+  .footer__up :global(svg) {
+    transform: rotate(-45deg);
+  }
+  .footer__up:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+  }
+  @media (min-width: 720px) {
+    .footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1100px) {
+    .footer__top {
+      grid-template-columns: 1.1fr 1.15fr 0.8fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

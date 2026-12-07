@@ -1,0 +1,9 @@
+---
+// Живий статус «Відкрито / Зачинено» за київським часом. Без JS показує графік.
+interface Props { lang?: 'uk' | 'en'; class?: string }
+const { lang = 'uk', class: cls } = Astro.props;
+---
+<span class:list={['status', cls]} data-status data-lang={lang}>
+  <span class="status__dot" aria-hidden="true"></span>
+  <span data-status-text>{lang === 'en' ? 'Mon–Fri 9–21, Sat 9–15' : 'Пн–Пт 9–21, Сб 9–15'}</span>
+</span>

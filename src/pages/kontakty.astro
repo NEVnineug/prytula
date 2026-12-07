@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+<Layout
+  title="Контакти та запис — Prytula Dental Studio, Львів, вул. Виговського, 5Б"
+  description="Стоматологія Prytula Dental Studio: м. Львів, вул. Виговського, 5Б (Залізничний район). Телефон +38 097 000 80 15, Viber, Telegram, WhatsApp. Пн–Пт 9:00–21:00, Сб 9:00–15:00. Онлайн-запис."
+>
+  <div class="kbar">
+    <div class="container">
+      <nav aria-label="Хлібні крихти" class="crumbs">
+        <ol role="list"><li><a href="/">Головна</a></li><li><span aria-current="page">Контакти</span></li></ol>
+      </nav>
+    </div>
+  </div>
+  <ContactSection headingLevel="h1" />
+</Layout>
+<style>
+  .kbar {
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+  .kbar + :global(section) {
+    padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+</style>

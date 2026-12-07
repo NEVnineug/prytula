@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import PriceSection from '../components/PriceSection.astro';
+import DoctorsSection from '../components/DoctorsSection.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Socials from '../components/Socials.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import Icon from '../components/Icon.astro';
+import { doctorsFor } from '../data/team';
+import { findPrices } from '../data/prices';
+import { site, telHref } from '../data/site';
+import heroImg from '../assets/services/emergency.jpg';
+
+const svc = 'Невідкладна стоматологічна допомога';
+const prices = [
+  ...findPrices('zahalna', 'Зняття гострого болю', 'Анестезія', 'Рентген'),
+  ...findPrices('khirurhiya', 'Видалення зуба', 'Видалення 8-го', 'Ушивання'),
+];
+---
+<Layout
+  title="Невідкладна стоматологічна допомога у Львові — зняття гострого болю | Prytula Dental Studio"
+  description="Гострий зубний біль? Невідкладна стоматологічна допомога у Львові: зняття гострого болю — 1 000 грн, видалення зуба від 800 грн. Пн–Пт 9–21, Сб 9–15. Телефон: +38 097 000 80 15."
+  ogImage={heroImg}
+  bookingService={svc}
+>
+  <PageHero
+    eyebrow="Невідкладна допомога"
+    title="Болить зуб? <em>Телефонуйте</em>"
+    lead="Невідкладна стоматологічна допомога у Львові: зняття гострого болю, рентген-діагностика, видалення зуба. Адміністратор запише вас на прийом і зорієнтує щодо часу та вартості."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Невідкладна допомога' }]}
+    image={heroImg}
+    imageAlt="Пацієнтка у кріслі стоматолога під час невідкладного прийому"
+    imageFocus="45% 35%"
+    bookingService={svc}
+    primaryLabel="Залишити заявку"
+    secondary={{ label: site.phoneDisplay, href: telHref }}
+    facts={[
+      { value: '1 000 грн', label: 'зняття гострого болю (ургенція)' },
+      { value: '9:00–21:00', label: 'понеділок – п’ятниця' },
+      { value: '9:00–15:00', label: 'субота' },
+    ]}
+  />
+
+  <section class="section" aria-labelledby="call-title">
+    <div class="container">
+      <div class="call on-dark" data-reveal>
+        <div class="call__copy">
+          <p class="eyebrow">Найшвидший спосіб</p>
+          <h2 class="h2" id="call-title">Зателефонуйте або напишіть у месенджер</h2>
+          <OpenStatus />
+        </div>
+        <div class="call__actions">
+          <a class="call__phone" href={telHref}><Icon name="phone" size={28} />{site.phoneDisplay}</a>
+          <Socials />
+        </div>
+      </div>
+      <ol role="list" class="steps3">
+        <li data-reveal><span>01</span><p><strong>Зателефонуйте</strong> або напишіть у Viber, Telegram чи WhatsApp — опишіть, що турбує.</p></li>
+        <li data-reveal style="--d:.06s"><span>02</span><p><strong>Адміністратор запише</strong> вас на прийом і зорієнтує щодо часу та вартості.</p></li>
+        <li data-reveal style="--d:.12s"><span>03</span><p><strong>Лікар зніме біль</strong>, проведе діагностику та запропонує план подальшого лікування.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <PriceSection items={prices} bookingService={svc} title="Вартість <em>невідкладної допомоги</em>" />
+  <DoctorsSection members={doctorsFor('emergency')} title="Лікарі, які <em>приймуть вас</em>" lead="А асистенти наших лікарів мають досвід невідкладної допомоги й подбають про ваш комфорт у кріслі стоматолога." />
+  <RelatedServices exclude="/nevidkladna-dopomoha" />
+</Layout>
+<style>
+  .call {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: var(--r-lg);
+    background: var(--navy-900);
+    align-items: center;
+  }
+  .call__copy {
+    display: grid;
+    gap: 1rem;
+  }
+  .call__copy .h2 {
+    color: #fff;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
+  }
+  .call__copy :global(.status) {
+    color: #fff;
+  }
+  .call__actions {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .call__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .call__phone :global(svg) {
+    color: var(--cyan);
+  }
+  .call__phone:hover {
+    color: var(--cyan);
+  }
+  .steps3 {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .steps3 li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--line);
+  }
+  .steps3 span {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--teal-ink);
+  }
+  .steps3 strong {
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .call {
+      grid-template-columns: 1fr auto;
+    }
+    .steps3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import type { Member } from '../data/team';
+import { pluralYears } from '../data/team';
+interface Props { member: Member; lang?: 'uk' | 'en'; showBio?: boolean; sizes?: string; tags?: string }
+const { member: m, lang = 'uk', showBio = false, sizes = '(min-width: 1100px) 300px, (min-width: 640px) 45vw, 80vw', tags } = Astro.props;
+const en = lang === 'en';
+const bio = en ? m.bioEn ?? m.bio : m.bio;
+const bioId = `bio-${m.id}`;
+---
+<article class="doc" data-tags={tags}>
+  <div class="doc__photo media">
+    <Image src={m.photo} alt={en ? `${m.nameEn}, ${m.roleEn}` : `${m.name} — ${m.role.toLowerCase()}`} widths={[320, 480, 640]} sizes={sizes} style={m.focus ? `object-position:${m.focus}` : undefined} />
+    {m.experience && (
+      <span class="doc__exp">{en ? `${m.experience} years of experience` : `${pluralYears(m.experience)} досвіду`}</span>
+    )}
+  </div>
+  <div class="doc__body">
+    <h3 class="doc__name">{en ? m.nameEn : m.name}</h3>
+    <p class="doc__role">{en ? m.roleEn : m.role}</p>
+    {m.note && <p class="chip chip--warn doc__note">{en ? m.noteEn : m.note}</p>}
+    {showBio && (
+      <>
+        <p class="doc__bio" id={bioId}>{bio}</p>
+        <button class="doc__more" type="button" aria-expanded="false" aria-controls={bioId} data-bio-toggle data-more={en ? 'Read more' : 'Детальніше'} data-less={en ? 'Collapse' : 'Згорнути'}>
+          <span data-bio-label>{en ? 'Read more' : 'Детальніше'}</span>
+        </button>
+      </>
+    )}
+  </div>
+</article>
+<style>
+  .doc {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+  .doc__photo {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-md);
+  }
+  .doc__photo :global(img) {
+    transition: transform 0.9s var(--ease);
+  }
+  .doc:hover .doc__photo :global(img) {
+    transform: scale(1.035);
+  }
+  .doc__exp {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    font-size: var(--fs-xs);
+    font-weight: 650;
+    color: var(--navy);
+  }
+  .doc__name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .doc__role {
+    margin-top: 0.3rem;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .doc__note {
+    margin-top: 0.75rem;
+  }
+  .doc__bio {
+    margin-top: 0.85rem;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: #34505f;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .doc__bio:global(.is-open) {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+  .doc__more {
+    margin-top: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    color: var(--teal-ink);
+    border-bottom: 1.5px solid currentColor;
+  }
+  .doc__more:hover {
+    color: var(--navy);
+  }
+</style>

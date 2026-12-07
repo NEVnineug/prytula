@@ -1,0 +1,80 @@
+---
+import PriceList from './PriceList.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import type { PriceItem } from '../data/prices';
+interface Props { title?: string; lead?: string; items: PriceItem[]; footnote?: string; bookingService?: string; mist?: boolean; id?: string }
+const { title = 'Вартість <em>послуг</em>', lead = 'Ціни з актуального прайс-листа клініки. Точну вартість лікування лікар розрахує на консультації.', items, footnote, bookingService, mist = true, id = 'prices' } = Astro.props;
+---
+<section class:list={['section', { 'section--mist': mist }]} id={id} aria-labelledby={`${id}-title`}>
+  <div class="container psec">
+    <div class="psec__head">
+      <p class="eyebrow" data-reveal>Ціни</p>
+      <h2 class="h2" id={`${id}-title`} data-reveal style="--d:.05s" set:html={title} />
+      <p class="muted" data-reveal style="--d:.1s">{lead}</p>
+      <div class="psec__actions" data-reveal style="--d:.15s">
+        <a class="btn" href="/kontakty#booking" data-booking data-booking-service={bookingService}>Записатися<Icon name="arrow-right" size={18} /></a>
+        <a class="link-arrow" href="/tsiny">Повний прайс<Icon name="arrow-right" /></a>
+      </div>
+    </div>
+    <div class="psec__list" data-reveal style="--d:.1s">
+      <PriceList items={items} />
+      {footnote && <p class="small muted psec__foot">{footnote}</p>}
+      <a class="psec__pdf small" href={site.pricesPdf} download><Icon name="download" size={16} />Завантажити прайс-лист (PDF)</a>
+    </div>
+  </div>
+</section>
+<style>
+  .psec {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .psec__head {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    justify-items: start;
+  }
+  .psec__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .psec__list {
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+    box-shadow: var(--shadow-sm);
+  }
+  .psec__list :global(.plist) {
+    border-top: 0;
+  }
+  .psec__foot {
+    margin-top: 1.25rem;
+  }
+  .psec__pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-weight: 600;
+    color: var(--teal-ink);
+    text-decoration: none;
+  }
+  .psec__pdf:hover {
+    color: var(--navy);
+  }
+  @media (min-width: 1000px) {
+    .psec {
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .psec__head {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,1008 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import PriceList from '../components/PriceList.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { services } from '../data/services';
+import { doctors, team } from '../data/team';
+import { canalIncluded, findPrices } from '../data/prices';
+import { site, telHref } from '../data/site';
+
+import heroImg from '../assets/team/lyubov-prytula.jpg';
+import entranceImg from '../assets/pages/entrance.jpg';
+import microscopeImg from '../assets/pages/microscope-wide.jpg';
+import interiorImg from '../assets/pages/interior.jpg';
+import v2After from '../assets/cases/veneers-2-after.jpg';
+import v2Before from '../assets/cases/veneers-2-before.jpg';
+
+const canalPrices = findPrices('kanaly');
+const popular = [
+  ...findPrices('konsultatsiya', 'Консультація лікаря'),
+  ...findPrices('zahalna', 'Професійна гігієна', 'Пломба фотополімерна'),
+  ...findPrices('kanaly', 'Різець'),
+  ...findPrices('inshe', 'Відбілювання', 'Імплантація'),
+].map((p) => (p.name.startsWith('Консультація лікаря') ? { ...p, name: 'Консультація лікаря, аналіз КТ і рентгену, план лікування та кошторис' } : p.name.startsWith('Різець') ? { ...p, name: 'Лікування каналів під мікроскопом (1–3 зуб), все включено', note: undefined } : p));
+
+const reasons = [
+  { icon: 'calendar-check', title: 'З 2018 року', text: 'Клініка успішно приймає пацієнтів з 2018 року' },
+  { icon: 'users', title: '5000+ пацієнтів', text: 'задоволених пацієнтів щороку' },
+  { icon: 'stethoscope', title: '50 послуг', text: 'різних стоматологічних послуг в одній студії' },
+  { icon: 'file-text', title: 'Документи для СК', text: 'Пакет документів для відшкодування у страховій компанії' },
+  { icon: 'shield-check', title: 'Знижки для ЗСУ', text: 'Для військовослужбовців Збройних сил України' },
+  { icon: 'award', title: 'Знижки для УБД', text: 'Для учасників бойових дій' },
+];
+const values = ['якість', 'надійність', 'відкритість', 'допомога', 'сервіс', 'здоров’я', 'безпека'];
+---
+<Layout
+  title="Стоматологія у Львові — Prytula Dental Studio | Лікування під мікроскопом"
+  description="Сучасна стоматологія Prytula Dental Studio у Львові на вул. Виговського, 5Б: лікування зубів під мікроскопом, брекети й елайнери, імплантація Straumann, відбілювання Beyond. Запис: +38 097 000 80 15."
+  altHref="/en"
+>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <Logo variant="mark" class="hero__mark" />
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal>Стоматологія у Львові · з {site.founded} року</p>
+        <h1 class="display" id="hero-title" data-reveal style="--d:.06s">
+          Якісна стоматологія від <em>досвідчених лікарів</em>
+        </h1>
+        <p class="lead" data-reveal style="--d:.12s">
+          Prytula Dental Studio — клініка, якій ми дали власне прізвище. Лікування під мікроскопом, ортодонтія,
+          імплантація та естетика усмішки — в одній студії на Виговського.
+        </p>
+        <div class="hero__actions" data-reveal style="--d:.18s">
+          <a class="btn" href="/kontakty#booking" data-booking>Записатися на візит<Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} />{site.phoneDisplay}</a>
+        </div>
+        <ul role="list" class="hero__stats" data-reveal style="--d:.24s">
+          <li><strong>2018</strong><span>приймаємо пацієнтів</span></li>
+          <li><strong>5000+</strong><span>задоволених пацієнтів щороку</span></li>
+          <li><strong>50</strong><span>стоматологічних послуг</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" data-reveal="fade" style="--d:.1s">
+        <div class="hero__photo media">
+          <Image src={heroImg} alt="Любов Притула, засновниця та головний лікар Prytula Dental Studio, у кабінеті клініки" widths={[480, 720, 960, 1280]} sizes="(min-width: 1000px) 44vw, 100vw" loading="eager" fetchpriority="high" />
+          <div class="hero__badge">
+            <p class="hero__badge-name">Любов Притула</p>
+            <p class="hero__badge-role">Засновниця, головний лікар · лікар вищої категорії</p>
+          </div>
+        </div>
+        <a class="hero__place" href={site.directionsUrl} target="_blank" rel="noopener">
+          <OpenStatus />
+          <span class="hero__place-addr"><Icon name="map-pin" size={16} />{site.address.full}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="strip" aria-label="Переваги клініки">
+    <ul role="list" class="container strip__list">
+      <li><Icon name="microscope" />Лікування каналів під мікроскопом</li>
+      <li><Icon name="badge-percent" />Знижки для ЗСУ та УБД</li>
+      <li><Icon name="file-text" />Документи для відшкодування у СК</li>
+      <li><Icon name="shield-check" />Імпланти Straumann · Alpha Dent · Osstem</li>
+    </ul>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Види лікування та вартість</p>
+          <h2 class="h2" id="services-title" data-reveal style="--d:.05s">Усе для здоров’я зубів — <em>в одній клініці</em></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">
+          Вісім напрямів стоматології для дорослих і дітей. Оберіть потрібний — або запишіться на консультацію, і лікар складе план лікування з
+          попереднім кошторисом.
+        </p>
+      </div>
+
+      <ol role="list" class="svc">
+        {services.map((s, i) => (
+          <li class="svc__item" data-reveal style={`--d:${(i % 4) * 0.04}s`}>
+            <a class="svc__link" href={s.href}>
+              <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="svc__thumb media">
+                <Image src={s.image} alt="" widths={[240, 480]} sizes="(min-width: 900px) 240px, 96px" />
+              </span>
+              <span class="svc__text">
+                <span class="svc__title">{s.title}</span>
+                <span class="svc__summary">{s.summary}</span>
+              </span>
+              <span class="svc__price">{s.from}</span>
+              <span class="svc__arrow" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <div class="svc__foot" data-reveal>
+        <a class="link-arrow" href="/tsiny">Повний прайс-лист<Icon name="arrow-right" /></a>
+        <a class="link-arrow" href={site.pricesPdf} download>Завантажити ціни (PDF)<Icon name="download" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MICROSCOPE FEATURE -->
+  <section class="section section--dark scope" id="microscope" aria-labelledby="scope-title">
+    <Logo variant="mark" class="scope__mark" />
+    <div class="container scope__grid">
+      <div class="scope__media media" data-reveal="fade">
+        <Image src={microscopeImg} alt="Лікар Prytula Dental Studio лікує канали зуба під дентальним мікроскопом" widths={[480, 800, 1200, 1600]} sizes="(min-width: 1000px) 50vw, 100vw" />
+      </div>
+      <div class="scope__copy on-dark">
+        <p class="eyebrow" data-reveal>Ендодонтія під мікроскопом</p>
+        <h2 class="h2" id="scope-title" data-reveal style="--d:.05s">Лікування каналів <em>під мікроскопом</em> — усе включено у вартість</h2>
+        <p class="lead" data-reveal style="--d:.1s">
+          Наші ендодонтисти працюють зі збільшенням і беруться навіть за складні випадки: уламки інструментів у каналах, перфорації, склерозовані
+          канали. У ціну вже входить кожен етап:
+        </p>
+        <ul role="list" class="scope__included" data-reveal style="--d:.15s">
+          {canalIncluded.map((i) => <li><Icon name="check" size={18} />{i}</li>)}
+        </ul>
+        <div class="scope__prices" data-reveal style="--d:.2s">
+          {canalPrices.map((p, i) => (
+            <div>
+              <span>{['Різці, ікла (1–3 зуб)', 'Премоляри (4–5 зуб)', 'Моляри (6–8 зуб), 3 канали', 'Моляри (6–8 зуб), 4+ канали'][i]}</span>
+              <strong>{p.price.replace(' / зуб', '')} грн<small> / зуб</small></strong>
+            </div>
+          ))}
+        </div>
+        <div class="scope__actions" data-reveal>
+          <a class="btn" href="/kontakty#booking" data-booking data-booking-service="Лікування зубів під мікроскопом">Записатися до ендодонтиста<Icon name="arrow-right" size={18} /></a>
+          <a class="link-arrow" href="/likuvannya-pid-mikroskopom">Детальніше<Icon name="arrow-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section results" aria-labelledby="results-title">
+    <div class="container results__grid">
+      <div class="results__copy">
+        <p class="eyebrow" data-reveal>Роботи до / після</p>
+        <h2 class="h2" id="results-title" data-reveal style="--d:.05s">Результат, який <em>видно одразу</em></h2>
+        <p class="lead" data-reveal style="--d:.1s">
+          Реальні роботи наших лікарів: вініри, ортодонтичне лікування брекетами та імплантація. Потягніть повзунок, щоб порівняти.
+        </p>
+        <ul role="list" class="results__links" data-reveal style="--d:.15s">
+          <li><a href="/portfolio#veneers">Вініри<span>2 роботи</span><Icon name="arrow-right" /></a></li>
+          <li><a href="/portfolio#braces">Брекет-системи<span>4 кейси</span><Icon name="arrow-right" /></a></li>
+          <li><a href="/portfolio#implants">Імплантація<span>клінічний шлях</span><Icon name="arrow-right" /></a></li>
+        </ul>
+      </div>
+      <div class="results__slider" data-reveal style="--d:.1s">
+        <BeforeAfter before={v2Before} after={v2After} alt="Естетична реставрація фронтальної групи зубів вінірами" sizes="(min-width: 1000px) 56vw, 100vw" />
+        <p class="results__caption small muted">Вініри до / після — робота лікарів Prytula Dental Studio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section section--mist" id="team" aria-labelledby="team-title">
+    <div class="container" data-carousel>
+      <div class="section-head section-head--split">
+        <div class="stack" style="--stack:1rem">
+          <p class="eyebrow" data-reveal>Наша команда</p>
+          <h2 class="h2" id="team-title" data-reveal style="--d:.05s">Команда, яка завжди готова <em>оздоровити вашу усмішку</em></h2>
+        </div>
+        <div class="team-head__side" data-reveal style="--d:.1s">
+          <p class="lead">Лікарі з 6–12 роками досвіду, які постійно навчаються на конференціях і міжнародних курсах.</p>
+          <div class="carousel-nav">
+            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Попередні лікарі"><Icon name="arrow-right" size={20} /></button>
+            <button class="carousel-btn" type="button" data-carousel-next aria-label="Наступні лікарі"><Icon name="arrow-right" size={20} /></button>
+          </div>
+        </div>
+      </div>
+      <ul role="list" class="team-track" data-carousel-track tabindex="0" aria-label="Лікарі клініки">
+        {doctors.map((d) => (
+          <li><DoctorCard member={d} sizes="(min-width: 1100px) 290px, (min-width: 640px) 40vw, 72vw" /></li>
+        ))}
+      </ul>
+      <div class="team-foot" data-reveal>
+        <a class="btn btn--dark" href="/komanda">Уся команда · {team.length} людей<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__media" data-reveal="fade">
+          <div class="media about__photo">
+            <Image src={entranceImg} alt="Вхід до Prytula Dental Studio на вулиці Виговського, 5Б, з графіком роботи на дверях" widths={[480, 720, 960, 1280]} sizes="(min-width: 1000px) 42vw, 100vw" style="object-position: 70% 50%" />
+          </div>
+          <div class="media about__photo-sm">
+            <Image src={interiorImg} alt="Стоматологічний кабінет клініки" widths={[320, 480, 640]} sizes="(min-width: 1000px) 18vw, 40vw" />
+          </div>
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow" data-reveal>Про зубну студію</p>
+          <h2 class="h2" id="about-title" data-reveal style="--d:.05s">Чому стоматологія <em>Prytula Dental Studio?</em></h2>
+          <blockquote class="about__quote" data-reveal style="--d:.1s">
+            <p>У назві клініки ми використали власне прізвище — Притула Зубна Студія. Тож докладемо всіх зусиль, щоб цей бренд асоціювався у пацієнтів з такими рисами:</p>
+          </blockquote>
+          <ul role="list" class="about__values" data-reveal style="--d:.15s">
+            {values.map((v) => <li>{v}</li>)}
+          </ul>
+          <div class="prose about__text" data-reveal style="--d:.2s">
+            <p>
+              Прагнемо зайняти свою нішу у стоматологічній царині Львова — де пацієнт отримує якісні послуги за розумні кошти, де люди впевнені у
+              якості наданих послуг і задоволені сервісом загалом.
+            </p>
+            <p>Стоматологію засновано у 2018 році. Ми надаємо послуги відповідно до високих міжнародних протоколів та стандартів.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reasons">
+        <h3 class="reasons__title" data-reveal>Чому нас обирають</h3>
+        <ul role="list" class="reasons__grid">
+          {reasons.map((r, i) => (
+            <li class="reason" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+              <span class="reason__icon"><Icon name={r.icon} size={22} /></span>
+              <p class="reason__title">{r.title}</p>
+              <p class="reason__text">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES TEASER -->
+  <section class="section section--mist prices-teaser" aria-labelledby="prices-title">
+    <div class="container prices-teaser__grid">
+      <div class="prices-teaser__copy">
+        <p class="eyebrow" data-reveal>Вартість</p>
+        <h2 class="h2" id="prices-title" data-reveal style="--d:.05s">Ціни, <em>відомі наперед</em></h2>
+        <p class="lead" data-reveal style="--d:.1s">
+          Найпопулярніші послуги. Точну вартість лікування лікар розрахує на консультації — разом із планом лікування та попереднім кошторисом.
+        </p>
+        <div class="prices-teaser__actions" data-reveal style="--d:.15s">
+          <a class="btn btn--dark" href="/tsiny">Усі ціни<Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn--ghost" href={site.pricesPdf} download><Icon name="download" size={18} />PDF</a>
+        </div>
+      </div>
+      <div class="prices-teaser__list" data-reveal style="--d:.1s">
+        <PriceList items={popular} />
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>
+
+<style>
+  /* HERO ---------------------------------------------------------------- */
+  .hero {
+    position: relative;
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(3.5rem, 2rem + 5vw, 6.5rem);
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 520px at 85% -10%, rgba(16, 163, 183, 0.1), transparent 60%),
+      linear-gradient(180deg, #fff 0%, var(--mist) 100%);
+  }
+  .hero :global(.hero__mark) {
+    position: absolute;
+    left: -14%;
+    bottom: -32%;
+    width: min(900px, 90vw);
+    height: auto;
+    color: rgba(27, 58, 79, 0.035);
+    transform: rotate(10deg);
+    pointer-events: none;
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+    align-items: center;
+  }
+  .hero__copy {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .hero__copy .display {
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 1.4rem + 4vw, 4.6rem);
+  }
+  .hero__copy .lead {
+    max-width: 52ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__actions .btn--ghost {
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+    margin-top: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero__stats li {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .hero__stats strong {
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__stats span {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    max-width: 16ch;
+    line-height: 1.4;
+  }
+  .hero__visual {
+    position: relative;
+  }
+  .hero__photo {
+    aspect-ratio: 4 / 4.2;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero__photo :global(img) {
+    object-position: 72% 30%;
+  }
+  .hero__badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.95rem 1.2rem;
+    border-radius: var(--r-sm);
+    background: rgba(15, 35, 48, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+  }
+  .hero__badge-name {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hero__badge-role {
+    font-size: var(--fs-xs);
+    color: var(--on-dark-muted);
+  }
+  .hero__place {
+    position: absolute;
+    right: -0.5rem;
+    top: 1.5rem;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .hero__place:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero__place-addr {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .hero__place-addr :global(svg) {
+    color: var(--teal-ink);
+  }
+  @media (min-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+    .hero__photo {
+      aspect-ratio: 4 / 4.7;
+    }
+    .hero__place {
+      right: auto;
+      left: -2.5rem;
+      top: 2.5rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero__stats {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .hero__actions {
+      width: 100%;
+    }
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+    .hero__place {
+      position: static;
+      margin-top: 0.75rem;
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+  }
+
+  /* STRIP --------------------------------------------------------------- */
+  .strip {
+    background: var(--navy);
+    color: #fff;
+  }
+  .strip__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0;
+  }
+  .strip__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.15rem 0;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .strip__list :global(svg) {
+    flex: none;
+    color: var(--cyan);
+  }
+  @media (min-width: 1000px) {
+    .strip__list li + li {
+      padding-left: 1.5rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+  @media (max-width: 999px) {
+    .strip__list li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .strip__list li:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  /* SERVICES ------------------------------------------------------------ */
+  .svc {
+    border-top: 1px solid var(--line);
+    counter-reset: svc;
+  }
+  .svc__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .svc__link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas: 'thumb text arrow' 'thumb price arrow';
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.35rem;
+    padding: 1.1rem 0;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .svc__link::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -0.5);
+    z-index: -1;
+    background: var(--mist);
+    border-radius: var(--r-md);
+    opacity: 0;
+    transform: scaleY(0.85);
+    transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
+  }
+  .svc__link:hover::before,
+  .svc__link:focus-visible::before {
+    opacity: 1;
+    transform: none;
+  }
+  .svc__num {
+    display: none;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--teal-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .svc__thumb {
+    grid-area: thumb;
+    width: 72px;
+    aspect-ratio: 1;
+    border-radius: var(--r-sm);
+  }
+  .svc__text {
+    grid-area: text;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .svc__title {
+    font-size: clamp(1.1rem, 1rem + 0.7vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    transition: color 0.25s;
+  }
+  .svc__summary {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .svc__price {
+    grid-area: price;
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    color: var(--teal-ink);
+    white-space: nowrap;
+  }
+  .svc__arrow {
+    grid-area: arrow;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    transition: background-color 0.3s var(--ease), border-color 0.3s, transform 0.4s var(--ease);
+  }
+  .svc__link:hover .svc__arrow {
+    background: var(--teal);
+    border-color: var(--teal);
+    transform: rotate(45deg);
+  }
+  .svc__link:hover .svc__title {
+    color: var(--teal-ink);
+  }
+  .svc__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 900px) {
+    .svc__link {
+      grid-template-columns: 3rem 120px minmax(0, 1fr) 13rem 44px;
+      grid-template-areas: 'num thumb text price arrow';
+      column-gap: 1.75rem;
+      padding: 1.35rem 0;
+    }
+    .svc__num {
+      display: block;
+      grid-area: num;
+    }
+    .svc__thumb {
+      width: 120px;
+      aspect-ratio: 4 / 3;
+    }
+    .svc__thumb :global(img) {
+      transition: transform 0.7s var(--ease);
+    }
+    .svc__link:hover .svc__thumb :global(img) {
+      transform: scale(1.08);
+    }
+    .svc__price {
+      text-align: right;
+      font-size: 1rem;
+    }
+  }
+
+  /* MICROSCOPE ---------------------------------------------------------- */
+  .scope :global(.scope__mark) {
+    position: absolute;
+    right: -10%;
+    bottom: -20%;
+    width: min(820px, 80vw);
+    height: auto;
+    color: rgba(21, 221, 248, 0.04);
+    pointer-events: none;
+  }
+  .scope__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .scope__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+  }
+  .scope__copy {
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
+  }
+  .scope__copy .h2 {
+    color: #fff;
+  }
+  .scope__included {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.6rem 1.5rem;
+    width: 100%;
+  }
+  .scope__included li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+  }
+  .scope__included :global(svg) {
+    color: var(--cyan);
+    flex: none;
+    margin-top: 0.1rem;
+  }
+  .scope__prices {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .scope__prices div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.15rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .scope__prices div:nth-child(2n) {
+    border-right: 0;
+  }
+  .scope__prices div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .scope__prices span {
+    font-size: var(--fs-xs);
+    color: var(--on-dark-muted);
+    line-height: 1.4;
+  }
+  .scope__prices strong small {
+    font-size: 0.7em;
+    font-weight: 550;
+    color: var(--on-dark-muted);
+  }
+  .scope__prices strong {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 520px) {
+    .scope__prices {
+      grid-template-columns: 1fr;
+    }
+    .scope__prices div {
+      border-right: 0;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+    }
+    .scope__prices div:nth-last-child(2) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+  .scope__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 1000px) {
+    .scope__grid {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+    .scope__media {
+      aspect-ratio: 4 / 5;
+    }
+    .scope__media :global(img) {
+      object-position: 30% 50%;
+    }
+  }
+
+  /* RESULTS ------------------------------------------------------------- */
+  .results__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .results__copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .results__links {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .results__links a {
+    display: grid;
+    grid-template-columns: 1fr auto 24px;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 650;
+    transition: color 0.2s, padding 0.3s var(--ease);
+  }
+  .results__links a span {
+    font-size: var(--fs-xs);
+    font-weight: 550;
+    color: var(--muted);
+  }
+  .results__links a:hover {
+    color: var(--teal-ink);
+    padding-left: 0.5rem;
+  }
+  .results__caption {
+    margin-top: 0.85rem;
+  }
+  @media (min-width: 1000px) {
+    .results__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+
+  /* TEAM ---------------------------------------------------------------- */
+  .team-head__side {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .carousel-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .carousel-btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--navy);
+    transition: background-color 0.25s, border-color 0.25s, opacity 0.25s;
+  }
+  .carousel-btn:first-child :global(svg) {
+    transform: rotate(180deg);
+  }
+  .carousel-btn:hover:not(:disabled) {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .team-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72vw, 290px);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-bottom: 1rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .team-track > li {
+    scroll-snap-align: start;
+  }
+  .team-track:focus-visible {
+    outline-offset: -3px;
+  }
+  .team-foot {
+    margin-top: 2rem;
+  }
+  @media (min-width: 1100px) {
+    .team-track {
+      grid-auto-columns: calc((100% - 3 * 1.25rem - 2 * var(--gutter)) / 4);
+    }
+  }
+
+  /* ABOUT --------------------------------------------------------------- */
+  .about__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .about__media {
+    position: relative;
+    padding-bottom: 12%;
+    padding-right: 10%;
+  }
+  .about__photo {
+    aspect-ratio: 4 / 4.6;
+    border-radius: var(--r-lg);
+  }
+  .about__photo-sm {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    aspect-ratio: 1;
+    border-radius: var(--r-md);
+    border: 6px solid var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+  .about__copy {
+    display: grid;
+    gap: 1.4rem;
+  }
+  .about__quote {
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--teal);
+    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+    font-weight: 550;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+  .about__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .about__values li {
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+  .about__values li:hover {
+    border-color: var(--teal);
+    background: var(--teal-50);
+  }
+  .about__text {
+    color: #34505f;
+  }
+  @media (min-width: 1000px) {
+    .about__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+  .reasons {
+    margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+  .reasons__title {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .reasons__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .reason {
+    display: grid;
+    align-content: start;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.1rem;
+    row-gap: 0.2rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .reason__icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--teal-50);
+    color: var(--teal-ink);
+  }
+  .reason__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .reason__text {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  @media (min-width: 700px) {
+    .reasons__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .reason:nth-child(odd) {
+      padding-right: 2rem;
+    }
+    .reason:nth-child(even) {
+      padding-left: 2rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+  @media (min-width: 1000px) {
+    .reasons__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .reason {
+      padding: 2rem 2rem 2rem 0;
+    }
+    .reason:nth-child(even) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .reason:not(:nth-child(3n + 1)) {
+      padding-left: 2rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  /* PRICES TEASER ------------------------------------------------------- */
+  .prices-teaser__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .prices-teaser__copy {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    justify-items: start;
+  }
+  .prices-teaser__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .prices-teaser__list {
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+    box-shadow: var(--shadow-sm);
+  }
+  .prices-teaser__list :global(.plist) {
+    border-top: 0;
+  }
+  .prices-teaser__list :global(.plist__row:last-child) {
+    border-bottom: 0;
+  }
+  @media (min-width: 1000px) {
+    .prices-teaser__grid {
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .prices-teaser__copy {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+</style>

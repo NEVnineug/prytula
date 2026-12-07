@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import BookingForm from './BookingForm.astro';
+import { site, telHref } from '../data/site';
+interface Props { title?: string; text?: string; service?: string; uid?: string }
+const {
+  title = 'Запишіться на консультацію',
+  text = 'Залиште номер телефону — адміністратор зателефонує або напише у Viber, Telegram чи WhatsApp, підбере зручний час і зорієнтує щодо вартості.',
+  service,
+  uid = 'cta',
+} = Astro.props;
+---
+<section class="section cta on-dark" aria-labelledby={`${uid}-title`}>
+  <Logo variant="mark" class="cta__mark" />
+  <div class="container cta__grid">
+    <div class="cta__copy" data-reveal>
+      <p class="eyebrow">Prytula Dental Studio</p>
+      <h2 class="h2" id={`${uid}-title`}>{title}</h2>
+      <p class="lead">{text}</p>
+      <a class="cta__phone" href={telHref}><Icon name="phone" size={22} />{site.phoneDisplay}</a>
+    </div>
+    <div class="cta__form" data-reveal style="--d:.1s">
+      <BookingForm variant="quick" uid={uid} service={service} submitLabel="Чекаю на дзвінок" />
+    </div>
+  </div>
+</section>
+<style>
+  .cta {
+    background: var(--navy-900);
+    overflow: hidden;
+  }
+  .cta :global(.cta__mark) {
+    position: absolute;
+    right: -6%;
+    top: 50%;
+    width: min(720px, 70vw);
+    height: auto;
+    transform: translateY(-50%) rotate(-8deg);
+    color: rgba(21, 221, 248, 0.05);
+    pointer-events: none;
+  }
+  .cta__grid {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .cta__copy {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .cta__copy .h2 {
+    color: #fff;
+  }
+  .cta__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    justify-self: start;
+    transition: color 0.2s;
+  }
+  .cta__phone :global(svg) {
+    color: var(--cyan);
+  }
+  .cta__phone:hover {
+    color: var(--cyan);
+  }
+  .cta__form {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 960px) {
+    .cta__grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+  }
+</style>

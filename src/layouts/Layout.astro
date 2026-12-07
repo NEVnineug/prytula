@@ -1,0 +1,331 @@
+---
+import '@fontsource-variable/montserrat/index.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Icon from '../components/Icon.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { site, telHref } from '../data/site';
+import { mainNav } from '../data/nav';
+import ogDefault from '../assets/team/lyubov-prytula.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'uk' | 'en';
+  /** Шлях альтернативної мовної версії */
+  altHref?: string;
+  ogImage?: ImageMetadata;
+  noindex?: boolean;
+  bookingService?: string;
+  jsonLd?: Record<string, unknown>[];
+}
+const { title, description, lang = 'uk', altHref, ogImage, noindex = false, bookingService, jsonLd = [] } = Astro.props;
+const en = lang === 'en';
+const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1');
+const canonical = new URL(canonicalPath, site.url).href.replace(/\/$/, canonicalPath === '/' ? '/' : '');
+const og = await getImage({ src: ogImage ?? ogDefault, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, site.url).href;
+
+const nav = en
+  ? [
+      { label: 'Services', href: '/en#services' },
+      { label: 'Team', href: '/en#team' },
+      { label: 'About us', href: '/en#about' },
+      { label: 'Contacts', href: '/en#contacts' },
+    ]
+  : mainNav;
+
+const dentist = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  '@id': `${site.url}/#clinic`,
+  name: site.name,
+  alternateName: site.nameUa,
+  url: site.url,
+  logo: `${site.url}/favicon.svg`,
+  image: ogUrl,
+  telephone: site.phone,
+  email: site.email,
+  foundingDate: String(site.founded),
+  priceRange: '₴₴',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'вул. Виговського, 5Б',
+    addressLocality: 'Львів',
+    addressCountry: 'UA',
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '21:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '15:00' },
+  ],
+  sameAs: [site.socials.instagram, site.socials.facebook, site.socials.telegram],
+};
+---
+<!doctype html>
+<html lang={en ? 'en' : 'uk'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {altHref && (
+      <>
+        <link rel="alternate" hreflang={en ? 'en' : 'uk'} href={canonical} />
+        <link rel="alternate" hreflang={en ? 'uk' : 'en'} href={new URL(altHref, site.url).href.replace(/\/$/, altHref === '/' ? '/' : '')} />
+        <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+      </>
+    )}
+    <meta name="theme-color" content="#10a3b7" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={en ? 'en_US' : 'uk_UA'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" set:html={JSON.stringify([dentist, ...jsonLd])} />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{en ? 'Skip to content' : 'Перейти до вмісту'}</a>
+    <Header nav={nav} lang={lang} altHref={altHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <!-- Мобільна панель дій: дзвінок і запис завжди під рукою -->
+    <div class="action-bar" data-action-bar>
+      <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} />{en ? 'Call' : 'Подзвонити'}</a>
+      <a class="btn" href={en ? '/en#booking' : '/kontakty#booking'} data-booking>{en ? 'Book a visit' : 'Записатися'}</a>
+    </div>
+
+    <dialog class="booking-dialog" data-booking-dialog aria-labelledby="booking-dialog-title">
+      <div class="booking-dialog__card">
+        <button class="booking-dialog__close" type="button" data-dialog-close aria-label={en ? 'Close' : 'Закрити'}>
+          <Icon name="x" size={22} />
+        </button>
+        <div class="booking-dialog__aside on-dark">
+          <p class="eyebrow">{en ? 'Appointment' : 'Запис на візит'}</p>
+          <p class="booking-dialog__title h3" id="booking-dialog-title">{en ? 'Would you like to schedule a visit to our dental studio?' : 'Заплануйте візит до Prytula Dental Studio'}</p>
+          <p class="booking-dialog__text">
+            {en
+              ? 'Fill out the form and wait for confirmation of your visit or an offer of another date and time.'
+              : 'Заповніть форму та очікуйте на підтвердження візиту або пропозицію іншої дати й часу.'}
+          </p>
+          <div class="booking-dialog__contacts">
+            <a href={telHref} class="booking-dialog__phone">{site.phoneDisplay}</a>
+            <OpenStatus lang={lang} />
+          </div>
+        </div>
+        <div class="booking-dialog__form">
+          <BookingForm lang={lang} uid="dlg" service={bookingService} />
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label={en ? 'Image preview' : 'Перегляд зображення'}>
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label={en ? 'Close' : 'Закрити'}><Icon name="x" size={24} /></button>
+      <img class="lightbox__img" alt="" data-lightbox-img />
+    </dialog>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 0.5rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    transform: translateY(110%);
+    transition: transform 0.4s var(--ease);
+  }
+  .action-bar.is-visible {
+    transform: none;
+  }
+  .action-bar .btn {
+    min-height: 48px;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .action-bar {
+      display: none;
+    }
+  }
+
+  .lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 4.5rem 1rem 1rem;
+    border: 0;
+    background: rgba(8, 18, 25, 0.94);
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+    animation: dlgIn 0.35s var(--ease);
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lightbox__img {
+    max-width: 100%;
+    max-height: calc(100dvh - 6rem);
+    width: auto;
+    height: auto;
+    border-radius: var(--r-sm);
+    object-fit: contain;
+  }
+  .lightbox__close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #fff;
+  }
+  .lightbox__close:hover {
+    border-color: #fff;
+  }
+  .booking-dialog {
+    width: min(980px, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  .booking-dialog::backdrop {
+    background: rgba(10, 25, 35, 0.62);
+    backdrop-filter: blur(4px);
+  }
+  .booking-dialog[open] {
+    animation: dlgIn 0.45s var(--ease);
+  }
+  @keyframes dlgIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+  }
+  .booking-dialog__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    overflow: auto;
+    max-height: calc(100dvh - 2rem);
+    box-shadow: var(--shadow-lg);
+  }
+  .booking-dialog__close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--mist);
+    color: var(--navy);
+    transition: background-color 0.2s, transform 0.3s var(--ease);
+  }
+  .booking-dialog__close:hover {
+    background: var(--mist-2);
+    transform: rotate(90deg);
+  }
+  .booking-dialog__aside {
+    background: var(--navy-900);
+    padding: 2rem 1.5rem 1.75rem;
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+  .booking-dialog__title {
+    color: #fff;
+    padding-right: 2.5rem;
+  }
+  .booking-dialog__text {
+    color: var(--on-dark-muted);
+    font-size: var(--fs-sm);
+  }
+  .booking-dialog__contacts {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .booking-dialog__phone {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .booking-dialog__form {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+  @media (max-width: 767px) {
+    .booking-dialog__aside .booking-dialog__text,
+    .booking-dialog__aside .booking-dialog__contacts {
+      display: none;
+    }
+    .booking-dialog__aside {
+      padding-bottom: 1.4rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .booking-dialog__card {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .booking-dialog__aside {
+      padding: 2.75rem 2.25rem;
+    }
+    .booking-dialog__form {
+      padding: 2.75rem 2.25rem;
+    }
+    .booking-dialog__close {
+      background: var(--mist);
+    }
+    .booking-dialog__title {
+      padding-right: 0;
+    }
+  }
+</style>

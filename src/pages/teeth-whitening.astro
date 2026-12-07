@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import Icon from '../components/Icon.astro';
+import { doctorsFor } from '../data/team';
+
+import heroImg from '../assets/pages/whitening-doctor.jpg';
+import beyondImg from '../assets/pages/whitening-beyond.jpg';
+
+const beyond = [
+  ['Миттєвий результат за 45–60 хвилин', 'Зуби стають світлішими на 5–8 тонів за одну процедуру. Ідеальне рішення, якщо білосніжна усмішка потрібна «на завтра» — до важливої події, зйомок чи свята.'],
+  ['Технологія LightBridge™ та запатентована фільтрація (США)', 'Лампа Beyond використовує потужне блакитне світло високої інтенсивності, що проходить через оптичну систему з понад 150 000 оптичних волокон та лінз. Вона повністю відфільтровує ультрафіолетове (УФ) та інфрачервоне випромінювання.'],
+  ['Безпека для емалі та пульпи', 'Завдяки відсутності УФ-променів і теплового нагріву емаль і глибокі тканини зуба не перегріваються — це зводить до мінімуму ризик чутливості під час і після процедури.'],
+  ['Спеціальний гель Beyond (США)', 'Професійний гель на основі перекису водню з нейтральним pH активується холодним світлом лампи та ефективно розщеплює глибокі пігменти від кави, чаю, тютюну та вікових змін.'],
+  ['Повний клінічний контроль', 'Процедуру проводить лікар-стоматолог: ясна надійно захищаються рідким кофердамом (гінгівальним бар’єром), що унеможливлює опіки м’яких тканин.'],
+  ['Тривалість ефекту', 'Якщо дотримуватися рекомендацій лікаря та «білої дієти» в перші дні, результат зберігається від 1 до 2 років.'],
+];
+const home = [
+  ['Максимальна індивідуалізація', 'Капи виготовляються в лабораторії за точним цифровим або силіконовим відбитком ваших зубів. Вони ідеально прилягають, тож гель не витікає на ясна, а контакт із кожним зубом рівномірний.'],
+  ['Поступовий і стабільний результат', 'Процес триває 10–14 днів (по кілька годин на день або вночі). Колір змінюється плавно — ви можете самостійно зупинитися на бажаному відтінку.'],
+  ['М’який вплив при підвищеній чутливості', 'Домашні системи використовують гель з меншою концентрацією активної речовини (зазвичай перекис карбаміду 10–16%), збагачений нітратом калію та фтором для зміцнення емалі.'],
+  ['Зручність і повторне використання', 'Індивідуальні капи залишаються у вас на кілька років. Щоб підтримати або освіжити ефект через 1–1,5 року, достатньо докупити професійний гель у клініці.'],
+  ['Ідеально для закріплення кабінетного відбілювання', 'Домашні капи часто рекомендують як другий етап після відбілювання Beyond — для максимально стійкого та тривалого результату.'],
+];
+const docs = doctorsFor('aesthetic').filter((d) => !d.note);
+---
+<Layout
+  title="Відбілювання зубів Beyond у Львові — 5 000 грн | Prytula Dental Studio"
+  description="Професійне відбілювання зубів системою Beyond (США) у Львові: на 5–8 тонів за 45–60 хвилин, без УФ та нагріву. Домашнє відбілювання в індивідуальних капах. Вартість — 5 000 грн."
+  ogImage={heroImg}
+  bookingService="Естетична стоматологія"
+>
+  <PageHero
+    eyebrow="Естетична стоматологія"
+    title="Відбілювання зубів <em>Beyond</em> у кабінеті стоматолога"
+    lead="Кабінетне відбілювання системою та лампою Beyond (США) — або м’яке домашнє відбілювання в індивідуальних капах під контролем лікаря."
+    crumbs={[{ label: 'Головна', href: '/' }, { label: 'Послуги', href: '/#services' }, { label: 'Відбілювання зубів' }]}
+    image={heroImg}
+    imageAlt="Лікарка Prytula Dental Studio проводить відбілювання зубів пацієнтці"
+    imageFocus="60% 40%"
+    bookingService="Естетична стоматологія"
+    secondary={{ label: 'Порівняти методи', href: '#methods' }}
+    facts={[
+      { value: '45–60 хв', label: 'триває процедура Beyond' },
+      { value: '5–8 тонів', label: 'світліші зуби за одну процедуру' },
+      { value: '5 000 грн', label: 'кабінетне відбілювання' },
+    ]}
+  />
+
+  <section class="section" id="methods" aria-labelledby="beyond-title">
+    <div class="container method">
+      <div class="method__aside">
+        <div class="method__sticky">
+          <p class="eyebrow" data-reveal>Кабінетне відбілювання</p>
+          <h2 class="h2" id="beyond-title" data-reveal style="--d:.05s">Beyond: холодне світло <em>без УФ і нагріву</em></h2>
+          <div class="method__img media" data-reveal style="--d:.1s">
+            <Image src={beyondImg} alt="Пацієнт під час процедури відбілювання зубів лампою Beyond" widths={[400, 640, 900]} sizes="(min-width: 1000px) 34vw, 100vw" />
+          </div>
+          <div class="price-tag" data-reveal style="--d:.15s">
+            <span>Вартість, дві щелепи</span>
+            <strong>5 000 грн</strong>
+            <a class="btn btn--block" href="/kontakty#booking" data-booking data-booking-service="Естетична стоматологія">Записатися на відбілювання<Icon name="arrow-right" size={18} /></a>
+          </div>
+        </div>
+      </div>
+      <ol role="list" class="points">
+        {beyond.map(([t, d], i) => (
+          <li class="point" data-reveal>
+            <span class="point__n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="point__title">{t}</h3>
+              <p class="point__text">{d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="home-title">
+    <div class="container method method--rev">
+      <div class="method__aside">
+        <div class="method__sticky">
+          <p class="eyebrow" data-reveal>Домашнє відбілювання</p>
+          <h2 class="h2" id="home-title" data-reveal style="--d:.05s">Індивідуальні капи <em>+ гель</em> під контролем стоматолога</h2>
+          <p class="warn" data-reveal style="--d:.1s">
+            <Icon name="info" size={20} />
+            <span>Лише після рекомендацій та під контролем лікаря-стоматолога.</span>
+          </p>
+          <p class="muted" data-reveal style="--d:.12s">Підходить для поступового освітлення, підвищеної чутливості та як другий етап після кабінетного відбілювання Beyond.</p>
+        </div>
+      </div>
+      <ol role="list" class="points">
+        {home.map(([t, d], i) => (
+          <li class="point" data-reveal>
+            <span class="point__n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="point__title">{t}</h3>
+              <p class="point__text">{d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {docs.length > 0 && (
+    <section class="section" aria-labelledby="docs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Лікарі напряму</p>
+          <h2 class="h2" id="docs-title" data-reveal style="--d:.05s">Хто проводить <em>естетичне лікування</em></h2>
+        </div>
+        <ul role="list" class="docs-grid">
+          {docs.map((d) => <li data-reveal><DoctorCard member={d} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title="Запит на відбілювання зубів у клініці" text="Залиште номер — ми вам зателефонуємо або напишемо у Viber, Telegram чи WhatsApp." service="Естетична стоматологія" />
+  <RelatedServices exclude="/teeth-whitening" />
+</Layout>
+
+<style>
+  .method {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .method__sticky {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .method__img {
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    margin-top: 0.5rem;
+  }
+  .price-tag {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--navy-900);
+    color: #fff;
+  }
+  .price-tag span {
+    font-size: var(--fs-xs);
+    color: var(--on-dark-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .price-tag strong {
+    font-size: 2.4rem;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .warn {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--r-sm);
+    background: #fff3e6;
+    color: #7a420a;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+  }
+  .warn :global(svg) {
+    flex: none;
+  }
+  .points {
+    border-top: 1px solid var(--line);
+  }
+  .point {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .point__n {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--teal-ink);
+    padding-top: 0.3rem;
+  }
+  .point__title {
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .point__text {
+    color: #34505f;
+    max-width: 60ch;
+  }
+  .docs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 2rem 1.5rem;
+  }
+  @media (min-width: 1000px) {
+    .method {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+    .method__sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+    .method--rev {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+    .method--rev .method__aside {
+      order: 2;
+    }
+  }
+</style>

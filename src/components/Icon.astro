@@ -1,0 +1,32 @@
+---
+// Іконки: lucide (інтерфейс) та simple-icons (соцмережі), вбудовуються inline під час збірки.
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+const { name, size = 20, class: cls, label } = Astro.props;
+
+const lucide = import.meta.glob('/node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const brands = import.meta.glob('/node_modules/simple-icons/icons/{instagram,facebook,telegram,whatsapp,viber,messenger}.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const brandKey = `/node_modules/simple-icons/icons/${name}.svg`;
+const lucideKey = `/node_modules/lucide-static/icons/${name}.svg`;
+let inner = '';
+let viewBox = '0 0 24 24';
+let isBrand = false;
+if (brands[brandKey]) {
+  isBrand = true;
+  inner = brands[brandKey].replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>[\s\S]*?<\/title>/, '');
+} else if (lucide[lucideKey]) {
+  inner = lucide[lucideKey].replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+} else {
+  throw new Error(`Icon not found: ${name}`);
+}
+---
+{isBrand ? (
+  <svg class:list={['icon', `icon-${name}`, cls]} width={size} height={size} viewBox={viewBox} fill="currentColor" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} set:html={inner} />
+) : (
+  <svg class:list={['icon', `icon-${name}`, cls]} width={size} height={size} viewBox={viewBox} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} set:html={inner} />
+)}

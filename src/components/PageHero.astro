@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+interface Crumb { label: string; href?: string }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs: Crumb[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+  imageFocus?: string;
+  facts?: { value: string; label: string }[];
+  bookingService?: string;
+  primaryLabel?: string;
+  secondary?: { label: string; href: string };
+}
+const { eyebrow, title, lead, crumbs, image, imageAlt = '', imageFocus, facts, bookingService, primaryLabel = 'Записатися на візит', secondary } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, 'https://prytula.lviv.ua').href } : {}) })),
+};
+---
+<section class="phero" aria-labelledby="page-title">
+  <Logo variant="mark" class="phero__mark" />
+  <div class="container phero__grid">
+    <div class="phero__copy">
+      <nav aria-label="Хлібні крихти" class="crumbs crumbs--spaced">
+        <ol role="list">
+          {crumbs.map((c, i) => (
+            <li>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+      {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+      <h1 class="h1" id="page-title" data-reveal style="--d:.05s" set:html={title} />
+      {lead && <p class="lead" data-reveal style="--d:.1s">{lead}</p>}
+      <div class="phero__actions" data-reveal style="--d:.15s">
+        <a class="btn" href="/kontakty#booking" data-booking data-booking-service={bookingService}>{primaryLabel}<Icon name="arrow-right" size={18} /></a>
+        {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
+      </div>
+      {facts && (
+        <dl class="phero__facts" data-reveal style="--d:.2s">
+          {facts.map((f) => (
+            <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+          ))}
+        </dl>
+      )}
+    </div>
+    {image && (
+      <div class="phero__media media" data-reveal="fade">
+        <Image src={image} alt={imageAlt} widths={[480, 720, 960, 1280]} sizes="(min-width: 1000px) 46vw, 100vw" loading="eager" fetchpriority="high" style={imageFocus ? `object-position:${imageFocus}` : undefined} />
+      </div>
+    )}
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<style>
+  .phero {
+    position: relative;
+    background: var(--mist);
+    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    overflow: hidden;
+  }
+  .phero :global(.phero__mark) {
+    position: absolute;
+    right: -8%;
+    top: -12%;
+    width: min(760px, 80vw);
+    height: auto;
+    color: rgba(16, 163, 183, 0.06);
+    transform: rotate(-6deg);
+    pointer-events: none;
+  }
+  .phero__grid {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .phero__copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .phero .h1 :global(em) {
+    font-style: normal;
+    color: var(--teal-ink);
+  }
+  .phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .phero__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem 2rem;
+    margin-top: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+  }
+  .phero__facts dt {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    order: 2;
+  }
+  .phero__facts div {
+    display: flex;
+    flex-direction: column;
+  }
+  .phero__facts dd {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .phero__media {
+    aspect-ratio: 4 / 3.2;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 1000px) {
+    .phero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .phero__media {
+      aspect-ratio: 4 / 4.4;
+      margin-top: 2rem;
+    }
+  }
+</style>

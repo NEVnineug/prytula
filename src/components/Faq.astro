@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[]; class?: string }
+const { items, class: cls } = Astro.props;
+---
+<div class:list={['faq', cls]}>
+  {items.map((it, i) => (
+    <details class="faq__item" open={i === 0}>
+      <summary class="faq__q">
+        <span>{it.q}</span>
+        <span class="faq__icon" aria-hidden="true"><Icon name="plus" size={20} /></span>
+      </summary>
+      <div class="faq__a prose" set:html={it.a} />
+    </details>
+  ))}
+</div>
+<style>
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .faq__q:hover {
+    color: var(--teal-ink);
+  }
+  .faq__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s;
+  }
+  .faq__item[open] .faq__icon {
+    transform: rotate(45deg);
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--navy-950);
+  }
+  .faq__a {
+    padding: 0 3.5rem 1.6rem 0;
+    color: #34505f;
+  }
+  .faq__a :global(ul) {
+    margin: 0.75rem 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .faq__a :global(li::marker) {
+    color: var(--teal);
+  }
+  .faq__a :global(strong) {
+    color: var(--navy);
+    font-weight: 650;
+  }
+  .faq__item[open] .faq__a {
+    animation: faqIn 0.45s var(--ease);
+  }
+  @keyframes faqIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  @media (max-width: 640px) {
+    .faq__a {
+      padding-right: 0;
+    }
+  }
+</style>
