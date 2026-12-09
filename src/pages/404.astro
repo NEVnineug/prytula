@@ -1,63 +1,218 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import Logo from '../components/Logo.astro';
+import OpenStatus from '../components/OpenStatus.astro';
 import { services } from '../data/services';
 import { telHref, site } from '../data/site';
+
+// Короткий набір розділів: 6 напрямів + ціни й контакти.
+const picks = [
+  '/likuvannya-pid-mikroskopom',
+  '/terapevtychna-stomatolohiya',
+  '/nevidkladna-dopomoha',
+  '/dytyacha-stomatolohiya',
+  '/breketi',
+  '/implant',
+];
+const links = [
+  ...picks.map((href) => services.find((s) => s.href === href)!).filter(Boolean).map((s) => ({ href: s.href, label: s.title })),
+  { href: '/tsiny', label: 'Ціни' },
+  { href: '/kontakty', label: 'Контакти' },
+];
 ---
 <Layout title="Сторінку не знайдено — Prytula Dental Studio" description="Такої сторінки немає. Перейдіть на головну або оберіть послугу." noindex>
-  <section class="nf">
-    <Logo variant="mark" class="nf__mark" />
-    <div class="container nf__inner">
-      <p class="eyebrow">Помилка 404</p>
-      <h1 class="h1">Такої сторінки <em>немає</em></h1>
-      <p class="lead">Можливо, посилання застаріло після оновлення сайту. Оберіть потрібний розділ або зателефонуйте — ми допоможемо.</p>
-      <div class="nf__actions">
-        <a class="btn" href="/">На головну<Icon name="arrow-right" size={18} /></a>
-        <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} />{site.phoneDisplay}</a>
+  <section class="pd404" aria-labelledby="pd404-title">
+    <div class="container pd404__inner">
+      <div class="pd404__stage">
+        <svg class="pd404__svg" viewBox="0 0 640 380" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="pd404Field" cx="46%" cy="42%" r="62%">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset=".55" stop-color="#e8f6f8" />
+              <stop offset="1" stop-color="#9fd7df" />
+            </radialGradient>
+            <linearGradient id="pd404Metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a4d64" />
+              <stop offset="1" stop-color="#16303f" />
+            </linearGradient>
+            <linearGradient id="pd404Beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#15ddf8" stop-opacity=".5" />
+              <stop offset="1" stop-color="#15ddf8" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="pd404Clip"><circle cx="320" cy="250" r="80" /></clipPath>
+            <pattern id="pd404Dots" width="14" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.1" fill="#10a3b7" fill-opacity=".16" />
+            </pattern>
+          </defs>
+
+          <!-- floor shadow -->
+          <ellipse cx="320" cy="364" rx="250" ry="9" fill="#0f2330" opacity=".07" />
+
+          <!-- 4 _ 4 -->
+          <text class="pd404__num" x="126" y="340" text-anchor="middle">4</text>
+          <text class="pd404__num" x="514" y="340" text-anchor="middle">4</text>
+
+          <!-- microscope arm, coming in from the top right -->
+          <path d="M640 34H520a22 22 0 0 0-22 22v8" fill="none" stroke="#c3d0d6" stroke-width="14" stroke-linecap="round" />
+          <circle cx="498" cy="70" r="11" fill="#dbe4e8" stroke="#c3d0d6" stroke-width="3" />
+          <path d="M498 70 392 70" stroke="#c3d0d6" stroke-width="12" stroke-linecap="round" />
+
+          <!-- microscope head + binocular eyepieces -->
+          <g>
+            <path d="M268 34l-30-22M292 30l-26-22" stroke="#1b3a4f" stroke-width="14" stroke-linecap="round" />
+            <path d="M236 10l-8-6M262 6l-8-6" stroke="#0f2330" stroke-width="16" stroke-linecap="round" />
+            <rect x="252" y="30" width="146" height="62" rx="18" fill="url(#pd404Metal)" />
+            <rect x="268" y="44" width="58" height="8" rx="4" fill="#fff" fill-opacity=".14" />
+            <circle class="pd404__led" cx="376" cy="50" r="4.5" fill="#15ddf8" />
+            <text x="336" y="80" class="pd404__tag">×404</text>
+            <!-- objective tube down to the lens -->
+            <rect x="298" y="90" width="44" height="66" rx="6" fill="url(#pd404Metal)" />
+            <rect x="292" y="148" width="56" height="12" rx="4" fill="#1b3a4f" />
+          </g>
+
+          <!-- the "0": an optical ring with the magnified field inside -->
+          <circle cx="320" cy="250" r="96" fill="#0f2330" opacity=".08" transform="translate(0 6)" />
+          <circle cx="320" cy="250" r="94" fill="#1b3a4f" />
+          <circle cx="320" cy="250" r="86" fill="none" stroke="#10a3b7" stroke-width="3" />
+          <g clip-path="url(#pd404Clip)">
+            <rect x="240" y="170" width="160" height="160" fill="url(#pd404Field)" />
+            <rect x="240" y="170" width="160" height="160" fill="url(#pd404Dots)" />
+            <!-- a soft light cone from the objective -->
+            <path d="M298 170h44l40 160H258Z" fill="url(#pd404Beam)" opacity=".5" />
+            <!-- reticle -->
+            <path d="M320 178v144M248 250h144" stroke="#0b7f8f" stroke-opacity=".35" stroke-width="1" />
+            <g stroke="#0b7f8f" stroke-opacity=".5" stroke-width="1">
+              <path d="M290 306v8M300 308v6M310 308v6M320 306v8M330 308v6M340 308v6M350 306v8" />
+            </g>
+            <text x="320" y="300" text-anchor="middle" class="pd404__scale">0,1 мм</text>
+            <!-- the searching spot -->
+            <g class="pd404__probe">
+              <circle cx="320" cy="250" r="20" fill="#15ddf8" fill-opacity=".14" stroke="#0b7f8f" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M320 238v6M320 256v6M308 250h6M326 250h6" stroke="#0b7f8f" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <!-- glass reflections -->
+            <path d="M268 200a70 70 0 0 1 46-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8" />
+            <path d="M262 222a70 70 0 0 1 4-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" />
+          </g>
+          <circle class="pd404__glint" cx="320" cy="250" r="94" fill="none" stroke="#15ddf8" stroke-width="2.5" stroke-dasharray="40 551" />
+
+          <!-- sparkles -->
+          <g class="pd404__spark" fill="#10a3b7">
+            <path d="M206 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
+            <path d="M448 150l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2Z" opacity=".7" />
+          </g>
+        </svg>
       </div>
-      <ul role="list" class="nf__links">
-        {services.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
-        <li><a href="/tsiny">Ціни</a></li>
-        <li><a href="/kontakty">Контакти</a></li>
+
+      <p class="eyebrow">Помилка 404</p>
+      <h1 class="h1" id="pd404-title">Шукали навіть <em>під мікроскопом</em></h1>
+      <p class="lead">
+        Мікроскоп допомагає нашим лікарям побачити найменші деталі, але цієї сторінки не видно навіть із ним.
+        Можливо, посилання застаріло після оновлення сайту — оберіть потрібний розділ нижче.
+      </p>
+      <div class="pd404__actions">
+        <a class="btn" href="/">На головну<Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--ghost" href="/kontakty#booking" data-booking><Icon name="calendar-check" size={18} />Записатися на візит</a>
+      </div>
+
+      <ul role="list" class="pd404__links" aria-label="Розділи сайту">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
+
+      <a class="pd404__call" href={telHref}>
+        <span class="pd404__call-ic"><Icon name="phone" size={20} /></span>
+        <span class="pd404__call-txt">
+          <strong>{site.phoneDisplay}</strong>
+          <OpenStatus />
+        </span>
+      </a>
     </div>
   </section>
 </Layout>
 <style>
-  .nf {
+  .pd404 {
     position: relative;
     overflow: hidden;
-    background: var(--mist);
-    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+    background:
+      radial-gradient(60% 50% at 50% 28%, var(--paper) 0%, transparent 72%),
+      var(--mist);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3.5rem, 2rem + 5vw, 7rem);
   }
-  .nf :global(.nf__mark) {
-    position: absolute;
-    right: -10%;
-    top: 10%;
-    width: min(700px, 80vw);
-    height: auto;
-    color: rgba(16, 163, 183, 0.07);
-  }
-  .nf__inner {
-    position: relative;
+  .pd404__inner {
     display: grid;
-    gap: 1.4rem;
-    justify-items: start;
+    justify-items: center;
+    gap: 1.1rem;
+    text-align: center;
   }
-  .nf__actions {
+  .pd404__stage {
+    width: min(640px, 100%);
+  }
+  .pd404__svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .pd404__num {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 232px;
+    letter-spacing: -0.04em;
+    fill: var(--navy);
+  }
+  .pd404__tag {
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    fill: var(--cyan);
+  }
+  .pd404__scale {
+    font-family: var(--font);
+    font-size: 9px;
+    font-weight: 600;
+    fill: var(--teal-ink);
+  }
+  .pd404__probe {
+    animation: pd404Probe 7s var(--ease-in-out) infinite;
+  }
+  .pd404__led {
+    animation: pd404Blink 2.4s ease-in-out infinite;
+  }
+  .pd404__glint {
+    transform-origin: 320px 250px;
+    animation: pd404Spin 6s linear infinite;
+  }
+  .pd404__spark path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pd404Twinkle 3s ease-in-out infinite;
+  }
+  .pd404__spark path + path {
+    animation-delay: 1.4s;
+  }
+
+  .pd404 .eyebrow {
+    margin-top: 0.5rem;
+  }
+  .pd404 .lead {
+    max-width: 58ch;
+  }
+  .pd404__actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.75rem;
+    margin-top: 0.5rem;
   }
-  .nf__links {
+  .pd404__links {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
-    margin-top: 1.5rem;
-    max-width: 900px;
+    max-width: 880px;
+    margin-top: 1.25rem;
   }
-  .nf__links a {
+  .pd404__links a {
     display: inline-block;
     padding: 0.5rem 1rem;
     border-radius: 999px;
@@ -66,8 +221,107 @@ import { telHref, site } from '../data/site';
     font-size: var(--fs-sm);
     font-weight: 600;
     text-decoration: none;
+    transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
   }
-  .nf__links a:hover {
+  .pd404__links a:hover {
     border-color: var(--teal);
+    color: var(--teal-ink);
+  }
+  .pd404__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+    padding: 0.7rem 1.5rem 0.7rem 0.7rem;
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line);
+    text-align: left;
+    text-decoration: none;
+    transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .pd404__call:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .pd404__call-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-ink);
+  }
+  .pd404__call-txt {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .pd404__call-txt strong {
+    font-size: 1.1rem;
+  }
+  .pd404__call-txt :global(.status) {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  @keyframes pd404Probe {
+    0%,
+    100% {
+      transform: translate(-30px, -24px);
+    }
+    25% {
+      transform: translate(34px, -14px);
+    }
+    50% {
+      transform: translate(20px, 30px);
+    }
+    75% {
+      transform: translate(-36px, 18px);
+    }
+  }
+  @keyframes pd404Blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes pd404Spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pd404Twinkle {
+    0%,
+    100% {
+      transform: scale(0.6);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pd404__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pd404__probe,
+    .pd404__led,
+    .pd404__glint,
+    .pd404__spark path {
+      animation: none !important;
+    }
+    .pd404__glint {
+      display: none;
+    }
   }
 </style>
